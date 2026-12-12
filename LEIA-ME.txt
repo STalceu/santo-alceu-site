@@ -1,0 +1,53 @@
+SANTO ALCEU — a locadora
+========================
+
+Como subir
+----------
+Arrasta esta pasta inteira no Netlify (deploys > drag and drop).
+Nada precisa ser compilado.
+
+Onde mexer no conteúdo
+----------------------
+Tudo que é seu está no CONFIG, logo no começo do <script> do index.html:
+links, projetos, faixas do EP, textos do Sobre e o endpoint do formulário.
+
+Arquivos
+--------
+index.html      o site inteiro (interface, CONFIG, textos)
+locadora.js     o corredor em 3D: espaço, luz, sombra, prateleiras, o quarto
+atmosfera.js    o som, todo sintetizado (nenhum arquivo de áudio)
+three.min.js    a biblioteca de 3D
+
+tex/            as texturas do ambiente (carpete, forro, parede, madeira).
+                Cada uma tem três arquivos: cor, relevo (-n) e brilho (-r).
+                São geradas fora do site e já vêm prontas, por isso o
+                carregamento é leve. Pra trocar qualquer superfície, basta
+                substituir os três arquivos mantendo o nome.
+fitas/          as capas de VHS dos trabalhos (é o que aparece na prateleira)
+mundo/          os quadros 16:9 que geraram as capas, e os loops de vídeo
+capas/          as capas originais dos trabalhos
+filmes/         os filmes que tocam dentro do site
+musica/         as faixas do EP
+fundo/          vídeos do site antigo, não usados pela locadora
+
+Pra pôr um trabalho novo na prateleira
+--------------------------------------
+1. Põe o projeto no CONFIG.projetos do index.html, como os outros.
+2. Põe um quadro 16:9 dele em mundo/<id>.jpg.
+3. Gera a capa de VHS em fitas/<id>.jpg (ou me pede que eu gero).
+4. Acrescenta o id na lista COM_FITA, no começo do script do site.
+
+Sem capa em fitas/, o trabalho continua aparecendo no Acervo,
+só não ganha fita na prateleira.
+
+A vitrine da entrada
+--------------------
+Lançamentos não é prateleira, é a vitrine logo na porta, com as capas de
+frente. Quem decide o que entra nela é a lista VITRINE, no começo do script,
+logo acima de SECOES. Cabem quatro. Trocar a ordem ali troca a vitrine.
+
+O mapa do rodapé
+----------------
+A barra de baixo é a planta da loja: lê os nomes direto de SECOES, mostra
+em qual você está e leva até qualquer uma num clique. Mexeu em SECOES, o
+mapa se ajusta sozinho.
