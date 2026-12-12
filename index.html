@@ -273,6 +273,8 @@ if(false){
   display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s}
 .cartao .thumb .mg{font-family:var(--disp);font-size:1.6rem;letter-spacing:.08em;color:var(--bronze)}
 .cartao .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95);transition:transform 1s ease}
+.cartao .thumb video.loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.cartao .thumb video.loop.tocando{opacity:1}
 .cartao .play-mini{position:absolute;right:.55rem;bottom:.55rem;width:30px;height:30px;border-radius:50%;background:rgba(5,4,3,.7);
   border:1px solid rgba(232,205,160,.35);display:flex;align-items:center;justify-content:center;color:var(--bronze-hi);font-size:.65rem;
   opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
@@ -791,19 +793,19 @@ const CONFIG = {
     {id:"carol-biazin-bh",nome:"Carol Biazin - BH",             quem:"Carol Biazin",          papel:"direção de cena",                                     prod:"Puritana",     ano:2026, pastas:["direcao"],                    pecas:[{tipo:"youtube", id:"5ga-feUb1cU"}]},
     {id:"deixa-os-garoto",nome:"Deixa os Garoto Brincar",       quem:"EA Sports FC",          papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaSqVArsjN1/"}]},
     {id:"the-nightmare",  nome:"The Nightmare",                 quem:"Blizzard",              papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaDy5N8swrI/"}]},
-    {id:"mariah-nala-vfx",nome:"Mariah Nala", quem:"Mariah Nala · Sony Music", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx"], pecas:[
+    {id:"mariah-nala-vfx", loop:"img/vfx/clips/mariah-banner.mp4",nome:"Mariah Nala", quem:"Mariah Nala · Sony Music", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx"], pecas:[
       {tipo:"trechos", itens:[{video:"img/vfx/clips/mariah-calcada-da-fama.mp4", url:"img/vfx/mariah-calcada-da-fama.jpg", titulo:"calçada da fama"},{video:"img/vfx/clips/mariah-banner.mp4", url:"img/vfx/mariah-banner.jpg", titulo:"banner"}]}]},
-    {id:"gloria-baile-sephora",nome:"Gloria Groove - Baile da Sephora", quem:"Gloria Groove · Sephora", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx","arte"], pecas:[
+    {id:"gloria-baile-sephora", loop:"img/vfx/clips/gloria-corvo.mp4",nome:"Gloria Groove - Baile da Sephora", quem:"Gloria Groove · Sephora", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx","arte"], pecas:[
       {tipo:"arquivo", src:"video/gloria-baile-sephora.mp4", poster:"img/vfx/gloria-corvo.jpg", proporcao:"4/3"},
       {tipo:"trechos", itens:[{video:"img/vfx/clips/gloria-raiz-no-livro.mp4", url:"img/vfx/gloria-raiz-no-livro.jpg", titulo:"raiz no livro"},{video:"img/vfx/clips/gloria-corvo.mp4", url:"img/vfx/gloria-corvo.jpg", titulo:"corvo"},{video:"img/vfx/clips/gloria-eclipse.mp4", url:"img/vfx/gloria-eclipse.jpg", titulo:"eclipse"},{video:"img/vfx/clips/gloria-raiz-na-perna.mp4", url:"img/vfx/gloria-raiz-na-perna.jpg", titulo:"raiz na perna"}]}]},
-    {id:"tv-globinho-espias",nome:"TV Globinho - Criança Esperança", quem:"TV Globo", papel:"VFX e transições com IA", prod:"", ano:2026, pastas:["vfx","arte"], pecas:[
+    {id:"tv-globinho-espias", loop:"img/vfx/clips/globinho-chao-abrindo.mp4",nome:"TV Globinho - Criança Esperança", quem:"TV Globo", papel:"VFX e transições com IA", prod:"", ano:2026, pastas:["vfx","arte"], pecas:[
       {tipo:"arquivo", src:"video/tv-globinho-espias.mp4", poster:"img/vfx/globinho-estudios-globo.jpg", proporcao:"4/3"},
       {tipo:"trechos", itens:[{video:"img/vfx/clips/globinho-estudios-globo.mp4", url:"img/vfx/globinho-estudios-globo.jpg", titulo:"abertura, Estúdios Globo"},{video:"img/vfx/clips/globinho-chao-abrindo.mp4", url:"img/vfx/globinho-chao-abrindo.jpg", titulo:"chão abrindo e queda nos tubos"},{video:"img/vfx/clips/globinho-dispositivos.mp4", url:"img/vfx/globinho-dispositivo-detector.jpg", titulo:"dispositivos"},{video:"img/vfx/clips/globinho-detector-de-memorias.mp4", url:"img/vfx/globinho-detector-de-memorias.jpg", titulo:"Detector de Memórias"},{video:"img/vfx/clips/globinho-ativador-de-infancia.mp4", url:"img/vfx/globinho-ativador-de-infancia.jpg", titulo:"Ativador de Infância"}]}]},
     {id:"barretao-nattan",nome:"Barretão do Nattan",            quem:"TV Globo",              papel:"AI Artwork",                                          prod:"Puritana.co",  ano:2026, pastas:["arte"],                       pecas:[{tipo:"instagram", url:"https://www.instagram.com/reel/DcL4fi6uzaQ/"}]},
     {id:"ciana-euro-tour",nome:"Ciana - Euro Tour 2026",        quem:"Ciana",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DW7N7cRkfBh/"}]},
     {id:"fragmentos",     nome:"Fragmentos de Memória",         quem:"Alceu",                 papel:"direção · direção criativa · edição · AI Artwork",    prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DXXogIGD0sO/"}]},
     {id:"capa-lua",       nome:"Capa - Lua de Metal",           quem:"Alceu",                 papel:"direção criativa · pós-produção · AI Artwork",                     prod:"",             ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/Dafhf9HlsOI/"}]},
-    {id:"lua-visualizer", nome:"Lua de Metal (Visualizer)",     quem:"Alceu",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DalpV1iPDvB/"}]},
+    {id:"lua-visualizer", loop:"fundo/lua-visualizer-loop.mp4", nome:"Lua de Metal (Visualizer)",     quem:"Alceu",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DalpV1iPDvB/"}]},
     {id:"seara-mind",     nome:"Seara Mind Player",             quem:"Seara",                 papel:"direção",                                             prod:"Magma.cx",     ano:2025, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/magmacx/reel/DRxgHLKEctF/"}]},
     {id:"quente",         nome:"Quente",                        quem:"Amanda Sarmento",       papel:"direção · direção criativa",                          prod:"Clara Moneke", ano:2025, pastas:["direcao","criativa"],        pecas:[{tipo:"youtube", id:"ydK4cOHVVmc"}]},
     {id:"nao-vistos",     nome:"Não Vistos",                    quem:"Anciest Anger",         papel:"direção · direção criativa · AI Artwork",             prod:"Magma.cx",     ano:2025, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DWhiHFiRAcp/"}]},
@@ -1110,7 +1112,7 @@ if(false){
    MESA
    ========================================================================== */
 const mesa=$("#mesa");
-function imgCadeia(cands,cls){
+function imgCadeia2(cands,cls){
   const l=cands.filter(Boolean); if(!l.length) return "";
   return `<img class="${cls||""}" src="${l[0]}" data-c='${JSON.stringify(l.slice(1))}' alt="" loading="lazy" onerror="const r=JSON.parse(this.dataset.c||'[]');if(r.length){this.dataset.c=JSON.stringify(r.slice(1));this.src=r[0];}else this.remove()">`;
 }
@@ -1123,7 +1125,7 @@ CONFIG.mesa.forEach((it,i)=>{
   el.style.setProperty("--x",it.x+"%"); el.style.setProperty("--y",it.y+"%");
   el.style.setProperty("--r",(it.r||0)+"deg"); el.style.setProperty("--d",(0.2+i*0.14)+"s");
   const pilha = (it.tipo==="pasta" && it.abre && it.abre.area) ? capasDaArea(it.abre.area,3) : [];
-  el.innerHTML = (pilha.length?`<span class="pilha">${pilha.map(c=>imgCadeia(c)).join("")}</span>`:"") + ICONES[it.tipo] + `<span class="nome">${it.nome}</span>`;
+  el.innerHTML = (pilha.length?`<span class="pilha">${pilha.map(c=>imgCadeia2(c)).join("")}</span>`:"") + ICONES[it.tipo] + `<span class="nome">${it.nome}</span>`;
   el.addEventListener("click",()=>{
     document.querySelectorAll(".item-mesa.selecionado").forEach(x=>x.classList.remove("selecionado"));
     el.classList.add("selecionado");
@@ -1141,7 +1143,7 @@ CONFIG.mesa.forEach((it,i)=>{
     const q=pos[i%pos.length], p=d.p;
     const el=document.createElement("button");
     el.className="destaque"; el.style.cssText=`--x:${q.x}%;--y:${q.y}%;--w:${q.w}vw;--r:${q.r}deg;--d:${(.5+i*.18)}s`;
-    const midia = d.video ? `<video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video>` : imgCadeia(capasDe(p),"lento");
+    const midia = d.video ? `<video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video>` : imgCadeia2(capasDe(p),"lento");
     el.innerHTML=`<span class="barra"><i></i><i></i><i></i><b>${p.nome}</b></span><span class="quadro">${midia}</span><span class="rodape">${[p.quem,p.papel].filter(Boolean).join(" / ")}</span>`;
     el.addEventListener("click",()=>abrirProjeto(p));
     caixa.appendChild(el);
@@ -1282,13 +1284,16 @@ function linhaProjeto(p){
   b.addEventListener("click",()=>abrirProjeto(p));
   return b;
 }
+/* loops: tocam sozinhos só quando o cartão está na tela */
+const olhoLoop=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ v.play().then(()=>v.classList.add("tocando")).catch(()=>{}); } else v.pause(); }),{threshold:.25});
 function cartaoProjeto(p){
   const b=document.createElement("button");
   b.className="cartao";
-  b.innerHTML=`<span class="thumb"><span class="mg">${mono(p.nome)}</span>${imgCadeia(capasDe(p))}<span class="play-mini"><i class="fa-solid fa-play" aria-hidden="true"></i></span></span>
+  b.innerHTML=`<span class="thumb"><span class="mg">${mono(p.nome)}</span>${imgCadeia(capasDe(p))}${p.loop?`<video class="loop" src="${p.loop}" muted loop playsinline preload="none"></video>`:""}<span class="play-mini"><i class="fa-solid fa-play" aria-hidden="true"></i></span></span>
     <span class="nome">${p.nome}</span><span class="meta">${fichaCurta(p)}</span>`;
   b.setAttribute("aria-label",`Abrir ${p.nome}`);
   b.addEventListener("click",()=>abrirProjeto(p));
+  const v=b.querySelector("video.loop"); if(v) olhoLoop.observe(v);
   return b;
 }
 let vistaFinder=localStorage.getItem("vista")||"icones";
