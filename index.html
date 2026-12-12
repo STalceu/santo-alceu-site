@@ -700,6 +700,9 @@ const CONFIG = {
   /* papel de parede: um visualizer do FMR em loop, sem som.
      mp4 (H.264) leve — ideal até ~8 MB, 20–40 s, 1080p. poster = imagem antes de carregar. */
   fundo:{
+    /* vídeos do fundo, tocam em sequência com fusão (os do FMR) */
+    videos:["fundo/lua-de-metal.mp4","fundo/lua-visualizer-loop.mp4"],
+    trecho:9,                                      // segundos de cada um antes de fundir pro próximo
     video:"fundo/lua-de-metal.mp4",               // 16:9 — desktop
     videoMobile:"fundo/lua-de-metal-vertical.mp4", // 9:16 — celular (vazio → usa o de cima)
     poster:"fundo/poster.jpg",                     // imagem enquanto o vídeo carrega
@@ -762,12 +765,7 @@ const CONFIG = {
 
   /* dock: app (abre janela) ou link (nova aba). so:"desktop" = não aparece no celular */
   /* trabalhos abertos na mesa (computador) e no topo da tela inicial (celular) */
-  destaques:[
-    {id:"rubel-orquestra"},
-    {id:"mariah-nala-vfx", video:"img/vfx/clips/mariah-banner.mp4"},
-    {id:"the-nightmare"},
-    {id:"gloria-baile-sephora", video:"img/vfx/clips/gloria-corvo.mp4"},
-  ],
+  destaques:[],
   dock:[
     {nome:"Trabalhos", app:"finder", icone:"fa-solid fa-folder"},
     {nome:"Música",    app:"musica", icone:"fa-solid fa-music"},
@@ -998,7 +996,23 @@ const emPasta = (p,area) => area==="recentes" ? !p.pastas.includes("musica") && 
 document.querySelectorAll("[data-link]").forEach(a=>{ const l=CONFIG.links[a.dataset.link]; if(l) a.href=l; });
 
 /* papel de parede */
-if(CONFIG.fundo.video){
+if((CONFIG.fundo.videos||[]).length>1){
+  const lista=CONFIG.fundo.videos, f=$("#fundo"); let i=0;
+  const mk=()=>{ const v=document.createElement("video"); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute("muted",""); v.preload="auto"; f.appendChild(v); return v; };
+  const a=mk(), b=mk(); let cur=a, nxt=b;
+  if(CONFIG.fundo.poster) a.poster=(mobile()&&CONFIG.fundo.posterMobile)?CONFIG.fundo.posterMobile:CONFIG.fundo.poster;
+  const carrega=(v,k)=>{ v.src=lista[k%lista.length]; v.load(); };
+  carrega(a,0); carrega(b,1);
+  const troca=()=>{
+    nxt.currentTime=0; nxt.play().catch(()=>{}); nxt.classList.add("pronto"); cur.classList.remove("pronto");
+    const velho=cur; cur=nxt; nxt=velho; i++;
+    setTimeout(()=>{ velho.pause(); carrega(velho,i+1); },2600);
+  };
+  a.addEventListener("playing",()=>a.classList.add("pronto"),{once:true});
+  a.play().catch(()=>{});
+  const ciclo=()=>setTimeout(()=>{ troca(); ciclo(); },(CONFIG.fundo.trecho||9)*1000);
+  ciclo();
+} else if(CONFIG.fundo.video){
   const v=document.createElement("video");
   v.muted=true; v.loop=true; v.playsInline=true; v.autoplay=true; v.setAttribute("muted","");
   const poster=(mobile() && CONFIG.fundo.posterMobile) ? CONFIG.fundo.posterMobile : CONFIG.fundo.poster;
