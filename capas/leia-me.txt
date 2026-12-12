@@ -1,0 +1,22 @@
+Coloque aqui um frame 16:9 (jpg, ~1600 px de largura) por trabalho, com estes nomes exatos:
+
+fmr.jpg
+carol-biazin-bh.jpg
+deixa-os-garoto.jpg
+the-nightmare.jpg
+barretao-nattan.jpg
+ciana-euro-tour.jpg
+fragmentos.jpg
+capa-lua.jpg
+lua-visualizer.jpg
+seara-mind.jpg
+quente.jpg
+nao-vistos.jpg
+sai-da-minha-mente.jpg
+ebony-24h.jpg
+arlo-parks-elle.jpg
+creed-popo.jpg
+clipe-lua-de-metal.jpg
+clipe-pressao.jpg
+
+Sem o arquivo, o site mostra o monograma. Com o arquivo, ele aparece na lista e como capa do projeto.
