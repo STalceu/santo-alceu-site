@@ -347,6 +347,14 @@ if(mobile()){
 .peca .externa{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--disp);
   font-style:italic;font-size:1.1rem;color:var(--bronze-hi);text-decoration:none}
 .legenda-vazia{font-family:var(--disp);font-style:italic;color:var(--ivory-dim)}
+.peca.trechos .cab{margin:0 0 1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--hairline)}
+.peca.trechos .grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem 1.4rem}
+.peca.trechos .quadro{aspect-ratio:4/3;border:1px solid var(--hairline);background:var(--void-2);overflow:hidden}
+.peca.trechos img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.peca.trechos li:hover img{transform:scale(1.035);filter:saturate(1)}
+.peca.trechos figcaption{margin-top:.7rem;font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:1rem;display:flex;gap:.8rem;align-items:baseline}
+.peca.trechos .n{font-style:normal;font-size:.8rem;letter-spacing:.12em;color:var(--bronze-hi)}
+@media (max-width:760px){.peca.trechos .grade{grid-template-columns:1fr;gap:1.8rem}}
 
 /* ==========================================================================
    CELULAR — a mesa vira tela inicial; as janelas viram apps de tela cheia
@@ -693,6 +701,7 @@ const CONFIG = {
     {nome:"Sobre.txt",         tipo:"doc",   abre:{app:"notas"},                   x:8,  y:84},
     {nome:"IA Archive",        tipo:"pasta", abre:{app:"finder",area:"galeria"},   x:91, y:12},
     {nome:"umas merdas raras", tipo:"pasta", abre:{app:"finder",area:"raridades"}, x:91, y:30},
+    {nome:"VFX com IA",        tipo:"pasta", abre:{app:"finder",area:"vfx"},       x:91, y:46},
     {nome:"Mídia",             tipo:"pasta", abre:{app:"midia",area:"animes"},     x:91, y:62},
   ],
 
@@ -702,6 +711,7 @@ const CONFIG = {
     {id:"direcao",  nome:"Direção",          icone:"fa-solid fa-clapperboard"},
     {id:"criativa", nome:"Direção Criativa", icone:"fa-solid fa-wand-magic-sparkles"},
     {id:"arte",     nome:"AI Projects",     icone:"fa-solid fa-wand-sparkles"},
+    {id:"vfx",      nome:"VFX com IA",      icone:"fa-solid fa-layer-group"},
     {id:"galeria",  nome:"IA Archive",      icone:"fa-regular fa-images"},
     /* oculta até ter conteúdo: {id:"animes",   nome:"Animes que me moldaram", icone:"fa-solid fa-dragon",       pessoal:true}} */
     /* oculta até ter conteúdo: {id:"filmes",   nome:"Filmes favoritos",       icone:"fa-solid fa-film",         pessoal:true}} */
@@ -736,6 +746,12 @@ const CONFIG = {
     {id:"carol-biazin-bh",nome:"Carol Biazin - BH",             quem:"Carol Biazin",          papel:"direção de cena",                                     prod:"Puritana",     ano:2026, pastas:["direcao"],                    pecas:[{tipo:"youtube", id:"5ga-feUb1cU"}]},
     {id:"deixa-os-garoto",nome:"Deixa os Garoto Brincar",       quem:"EA Sports FC",          papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaSqVArsjN1/"}]},
     {id:"the-nightmare",  nome:"The Nightmare",                 quem:"Blizzard",              papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaDy5N8swrI/"}]},
+    {id:"gloria-baile-sephora",nome:"Gloria Groove - Baile da Sephora", quem:"Gloria Groove · Sephora", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx","arte"], pecas:[
+      {tipo:"drive", id:"1K-pHFa_XyCZFhC8caeJPMkhdTP3_q26v", titulo:"filme final"},
+      {tipo:"trechos", titulo:"o que eu gerei com IA, dentro do filmado", itens:[{url:"img/vfx/gloria-corvo.jpg", titulo:"o corvo pousando"},{url:"img/vfx/gloria-raiz-na-perna.jpg", titulo:"a raiz subindo pela perna"},{url:"img/vfx/gloria-raiz-no-livro.jpg", titulo:"a raiz se espalhando pelo livro"},{url:"img/vfx/gloria-eclipse.jpg", titulo:"o eclipse"}]}]},
+    {id:"tv-globinho-espias",nome:"TV Globinho - Criança Esperança", quem:"TV Globo", papel:"VFX e transições com IA", prod:"", ano:2026, pastas:["vfx","arte"], pecas:[
+      {tipo:"drive", id:"17Ja4ZrspU0QBrxx03IVPlak6jl8jgQJA", titulo:"filme final"},
+      {tipo:"trechos", titulo:"o que eu gerei com IA, dentro do filmado", itens:[{url:"img/vfx/globinho-estudios-globo.jpg", titulo:"abertura nos Estúdios Globo"},{url:"img/vfx/globinho-detector-de-memorias.jpg", titulo:"as esferas em volta da cabeça"},{url:"img/vfx/globinho-dispositivo-detector.jpg", titulo:"Detector de Memórias"},{url:"img/vfx/globinho-dispositivo-ativador.jpg", titulo:"Ativador de Infância"},{url:"img/vfx/globinho-ativador-de-infancia.jpg", titulo:"o pen drive brilhando"},{url:"img/vfx/globinho-chao-abrindo.jpg", titulo:"o chão abrindo"},{url:"img/vfx/globinho-tubos.jpg", titulo:"a queda pelos tubos"}]}]},
     {id:"barretao-nattan",nome:"Barretão do Nattan",            quem:"TV Globo",              papel:"AI Artwork",                                          prod:"Puritana.co",  ano:2026, pastas:["arte"],                       pecas:[{tipo:"instagram", url:"https://www.instagram.com/reel/DcL4fi6uzaQ/"}]},
     {id:"ciana-euro-tour",nome:"Ciana - Euro Tour 2026",        quem:"Ciana",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DW7N7cRkfBh/"}]},
     {id:"fragmentos",     nome:"Fragmentos de Memória",         quem:"Alceu",                 papel:"direção · direção criativa · edição · AI Artwork",    prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DXXogIGD0sO/"}]},
@@ -1448,7 +1464,10 @@ function abrirProjeto(p){
   if(!pecas.length) vPecas.innerHTML=`<p class="legenda-vazia">Acervo em construção. As peças deste projeto entram em breve.</p>`;
   pecas.forEach(peca=>{
     const el=document.createElement("article"); el.className="peca";
-    if(peca.tipo==="imagem"){
+    if(peca.tipo==="trechos"){
+      el.className="peca trechos";
+      el.innerHTML=`${peca.titulo?`<p class="leg cab">${peca.titulo}</p>`:""}<ol class="grade">${(peca.itens||[]).map((t,i)=>`<li><figure><div class="quadro"><img src="${t.url}" alt="${t.titulo||''}" loading="lazy"></div><figcaption><span class="n">${String(i+1).padStart(2,"0")}</span>${t.titulo||""}</figcaption></figure></li>`).join("")}</ol>`;
+    } else if(peca.tipo==="imagem"){
       el.innerHTML=`<div class="tela"><img src="${peca.url}" alt="${peca.titulo||''}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="instagram"){
       const capa=p.capa||(p.id?`capas/${p.id}.jpg`:"");
