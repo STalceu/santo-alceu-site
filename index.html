@@ -751,10 +751,10 @@ const CONFIG = {
     {id:"mariah-nala-vfx",nome:"Mariah Nala", quem:"Mariah Nala · Sony Music", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx"], pecas:[
       {tipo:"trechos", itens:[{video:"img/vfx/clips/mariah-calcada-da-fama.mp4", url:"img/vfx/mariah-calcada-da-fama.jpg", titulo:"calçada da fama"},{video:"img/vfx/clips/mariah-banner.mp4", url:"img/vfx/mariah-banner.jpg", titulo:"banner"}]}]},
     {id:"gloria-baile-sephora",nome:"Gloria Groove - Baile da Sephora", quem:"Gloria Groove · Sephora", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx","arte"], pecas:[
-      {tipo:"drive", id:"1K-pHFa_XyCZFhC8caeJPMkhdTP3_q26v", proporcao:"4/3"},
+      {tipo:"arquivo", src:"video/gloria-baile-sephora.mp4", poster:"img/vfx/gloria-corvo.jpg", proporcao:"4/3"},
       {tipo:"trechos", itens:[{video:"img/vfx/clips/gloria-raiz-no-livro.mp4", url:"img/vfx/gloria-raiz-no-livro.jpg", titulo:"raiz no livro"},{video:"img/vfx/clips/gloria-corvo.mp4", url:"img/vfx/gloria-corvo.jpg", titulo:"corvo"},{video:"img/vfx/clips/gloria-eclipse.mp4", url:"img/vfx/gloria-eclipse.jpg", titulo:"eclipse"},{video:"img/vfx/clips/gloria-raiz-na-perna.mp4", url:"img/vfx/gloria-raiz-na-perna.jpg", titulo:"raiz na perna"}]}]},
     {id:"tv-globinho-espias",nome:"TV Globinho - Criança Esperança", quem:"TV Globo", papel:"VFX e transições com IA", prod:"", ano:2026, pastas:["vfx","arte"], pecas:[
-      {tipo:"drive", id:"17Ja4ZrspU0QBrxx03IVPlak6jl8jgQJA", proporcao:"4/3"},
+      {tipo:"arquivo", src:"video/tv-globinho-espias.mp4", poster:"img/vfx/globinho-estudios-globo.jpg", proporcao:"4/3"},
       {tipo:"trechos", itens:[{video:"img/vfx/clips/globinho-estudios-globo.mp4", url:"img/vfx/globinho-estudios-globo.jpg", titulo:"abertura, Estúdios Globo"},{video:"img/vfx/clips/globinho-chao-abrindo.mp4", url:"img/vfx/globinho-chao-abrindo.jpg", titulo:"chão abrindo e queda nos tubos"},{video:"img/vfx/clips/globinho-dispositivos.mp4", url:"img/vfx/globinho-dispositivo-detector.jpg", titulo:"dispositivos"},{video:"img/vfx/clips/globinho-detector-de-memorias.mp4", url:"img/vfx/globinho-detector-de-memorias.jpg", titulo:"Detector de Memórias"},{video:"img/vfx/clips/globinho-ativador-de-infancia.mp4", url:"img/vfx/globinho-ativador-de-infancia.jpg", titulo:"Ativador de Infância"}]}]},
     {id:"barretao-nattan",nome:"Barretão do Nattan",            quem:"TV Globo",              papel:"AI Artwork",                                          prod:"Puritana.co",  ano:2026, pastas:["arte"],                       pecas:[{tipo:"instagram", url:"https://www.instagram.com/reel/DcL4fi6uzaQ/"}]},
     {id:"ciana-euro-tour",nome:"Ciana - Euro Tour 2026",        quem:"Ciana",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DW7N7cRkfBh/"}]},
@@ -1476,6 +1476,8 @@ function abrirProjeto(p){
     } else if(peca.tipo==="instagram"){
       const capa=p.capa||(p.id?`capas/${p.id}.jpg`:"");
       el.innerHTML=`<div class="tela">${capa?`<img src="${capa}" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75">`:""}<a class="externa" href="${peca.url}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i>&nbsp; Assistir no Instagram</a></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
+    } else if(peca.tipo==="arquivo"){
+      el.innerHTML=`<div class="tela"${peca.proporcao?` style="aspect-ratio:${peca.proporcao}"`:""}><video src="${peca.src}" poster="${peca.poster||''}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="drive"){
       el.innerHTML=`<div class="tela"${peca.proporcao?` style="aspect-ratio:${peca.proporcao}"`:""}><iframe src="https://drive.google.com/file/d/${peca.id}/preview" title="${p.nome}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="spotify"){
