@@ -379,6 +379,7 @@ if(false){
   font-style:italic;font-size:1.1rem;color:var(--bronze-hi);text-decoration:none}
 .legenda-vazia{font-family:var(--disp);font-style:italic;color:var(--ivory-dim)}
 .peca.trechos{margin-top:-1rem}
+.peca.trechos .cab{margin:0 0 .9rem;font-family:var(--disp);font-style:italic;font-size:1.1rem;color:var(--ivory-dim)}
 .peca.trechos .grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
 .peca.trechos figure{margin:0;position:relative}
 .peca.trechos .quadro{aspect-ratio:4/3;border:1px solid var(--hairline);background:var(--void-2);overflow:hidden}
@@ -789,7 +790,7 @@ const CONFIG = {
   projetos:[
     {id:"a-oferta",       nome:"A Oferta",                      quem:"",                      papel:"direção · direção criativa · pós-produção · AI Artwork",  prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/Dd937XmBGmV/"}]},
     {id:"fmr",            nome:"Fragmento de Memória Remota",   quem:"Alceu",                 papel:"direção criativa · produção musical · AI Artwork", prod:"bgReal",       ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"spotify", album:"060l8cQR4P3aUyMJjzgC2A", titulo:"EP · 2026 · bgReal"}]},
-    {id:"rubel-orquestra",nome:"Rubel & Orquestra (Ao Vivo) - Filme Completo",quem:"Rubel",                 papel:"direção de cena",                                     prod:"",             ano:2026, pastas:["direcao"], pecas:[{tipo:"youtube", id:"fXZ4t5vpV7k"}]},
+    {id:"rubel-orquestra",nome:"Rubel & Orquestra (Ao Vivo) - Filme Completo",quem:"Rubel",                 papel:"direção de cena",                                     prod:"",             ano:2026, pastas:["direcao"], pecas:[{tipo:"youtube", id:"fXZ4t5vpV7k"},{tipo:"trechos", titulo:"storyboard de câmera", proporcao:"16/9", itens:[{url:"img/rubel/storyboard-01.jpg"},{url:"img/rubel/storyboard-02.jpg"},{url:"img/rubel/storyboard-03.jpg"},{url:"img/rubel/storyboard-04.jpg"},{url:"img/rubel/storyboard-05.jpg"},{url:"img/rubel/storyboard-06.jpg"},{url:"img/rubel/storyboard-07.jpg"}]}]},
     {id:"carol-biazin-bh",nome:"Carol Biazin - BH",             quem:"Carol Biazin",          papel:"direção de cena",                                     prod:"Puritana",     ano:2026, pastas:["direcao"],                    pecas:[{tipo:"youtube", id:"5ga-feUb1cU"}]},
     {id:"deixa-os-garoto",nome:"Deixa os Garoto Brincar",       quem:"EA Sports FC",          papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaSqVArsjN1/"}]},
     {id:"the-nightmare",  nome:"The Nightmare",                 quem:"Blizzard",              papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaDy5N8swrI/"}]},
@@ -1559,7 +1560,7 @@ function abrirProjeto(p){
     const el=document.createElement("article"); el.className="peca";
     if(peca.tipo==="trechos"){
       el.className="peca trechos";
-      el.innerHTML=`${peca.titulo?`<p class="leg cab">${peca.titulo}</p>`:""}<ol class="grade">${(peca.itens||[]).map((t,i)=>`<li><figure><div class="quadro">${t.video?`<video src="${t.video}" poster="${t.url}" muted loop playsinline autoplay preload="metadata" aria-label="${t.titulo||''}"></video>`:`<img src="${t.url}" alt="${t.titulo||''}" loading="lazy">`}</div><figcaption><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${t.titulo||""}</span></figcaption></figure></li>`).join("")}</ol>`;
+      el.innerHTML=`${peca.titulo?`<p class="leg cab">${peca.titulo}</p>`:""}<ol class="grade">${(peca.itens||[]).map((t,i)=>`<li><figure><div class="quadro"${peca.proporcao?` style="aspect-ratio:${peca.proporcao}"`:""}>${t.video?`<video src="${t.video}" poster="${t.url}" muted loop playsinline autoplay preload="metadata" aria-label="${t.titulo||''}"></video>`:`<img src="${t.url}" alt="${t.titulo||''}" loading="lazy">`}</div><figcaption><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${t.titulo||""}</span></figcaption></figure></li>`).join("")}</ol>`;
     } else if(peca.tipo==="imagem"){
       el.innerHTML=`<div class="tela"><img src="${peca.url}" alt="${peca.titulo||''}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="instagram"){
