@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Santo Alceu · Diretor de cena, diretor criativo e artista visual</title>
@@ -420,7 +421,9 @@ body.app-aberto #mesa,body.app-aberto #destaques{opacity:.35}
   .grade{grid-template-columns:repeat(2,1fr);gap:1.2rem .8rem;padding:1rem 4vw 6rem}
   .cartao .nome{font-size:1.05rem}
   .cartao .meta{font-size:.9rem}
-  #idioma{font-size:.75rem}
+  #idioma{font-size:.72rem}
+  #menu .marca{white-space:nowrap;letter-spacing:.14em;font-size:.82rem;margin-right:0;padding:.3rem .2rem}
+  #menu #relogio{display:none}
   #destaques.tira{position:static;inset:auto;grid-column:1/-1;justify-self:stretch;width:100%;min-width:0;margin:0 0 .6rem;pointer-events:auto}
   #destaques.tira .trilho{width:100%;display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
   #destaques.tira .trilho::-webkit-scrollbar{display:none}
@@ -759,7 +762,7 @@ const CONFIG = {
     {nome:"Direção",           tipo:"pasta", abre:{app:"finder",area:"direcao"},   x:8,  y:12},
     {nome:"Direção Criativa",  tipo:"pasta", abre:{app:"finder",area:"criativa"},  x:8,  y:30},
     {nome:"AI Projects",       tipo:"pasta", abre:{app:"finder",area:"arte"},      x:8,  y:48},
-    {nome:"AI Shots",          tipo:"pasta", abre:{app:"finder",area:"vfx"},       x:8,  y:66},
+    {nome:"AI VFX",            tipo:"pasta", abre:{app:"finder",area:"vfx"},       x:8,  y:66},
     {nome:"IA Archive",        tipo:"pasta", abre:{app:"finder",area:"galeria"},   x:8,  y:84},
     {nome:"Mídia",             tipo:"pasta", abre:{app:"midia",area:"animes"},     x:91, y:12},
     {nome:"umas merdas raras", tipo:"pasta", abre:{app:"finder",area:"raridades"}, x:91, y:30},
@@ -773,7 +776,7 @@ const CONFIG = {
     {id:"direcao",  nome:"Direção",          icone:"fa-solid fa-clapperboard"},
     {id:"criativa", nome:"Direção Criativa", icone:"fa-solid fa-wand-magic-sparkles"},
     {id:"arte",     nome:"AI Projects",     icone:"fa-solid fa-wand-sparkles"},
-    {id:"vfx",      nome:"AI Shots",      icone:"fa-solid fa-layer-group"},
+    {id:"vfx",      nome:"AI VFX",      icone:"fa-solid fa-layer-group"},
     {id:"galeria",  nome:"IA Archive",      icone:"fa-regular fa-images"},
     /* oculta até ter conteúdo: {id:"animes",   nome:"Animes que me moldaram", icone:"fa-solid fa-dragon",       pessoal:true}} */
     /* oculta até ter conteúdo: {id:"filmes",   nome:"Filmes favoritos",       icone:"fa-solid fa-film",         pessoal:true}} */
