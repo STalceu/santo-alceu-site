@@ -53,10 +53,10 @@ button{font:inherit;color:inherit;background:none;border:0}
 #fundo{position:fixed;inset:0;z-index:1;pointer-events:none}
 #fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transition:opacity 2.4s ease;filter:saturate(.92)}
-#fundo video.pronto{opacity:.62}
+#fundo video.pronto{opacity:.9}
 #fundo::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(5,4,3,.55),rgba(5,4,3,.15) 30%,rgba(5,4,3,.2) 70%,rgba(5,4,3,.7)),
-             radial-gradient(80% 70% at 50% 45%,transparent,rgba(5,4,3,.45))}
+  background:linear-gradient(to bottom,rgba(5,4,3,.42),rgba(5,4,3,0) 22%,rgba(5,4,3,0) 72%,rgba(5,4,3,.55)),
+             radial-gradient(90% 80% at 50% 45%,transparent,rgba(5,4,3,.28))}
 
 /* ---------- luz e cursor (assinatura) ---------- */
 #luz{position:fixed;inset:0;pointer-events:none;z-index:71;
@@ -104,7 +104,7 @@ function ticBloq(){
 }
 ticBloq(); setInterval(ticBloq,15000);
 function desbloquear(){ if(bloq.classList.contains("saindo")) return; bloq.classList.add("saindo"); document.body.classList.remove("bloqueado"); setTimeout(()=>bloq.remove(),700); }
-if(mobile()){
+if(false){
   document.body.classList.add("bloqueado");
   let y0=0, dy=0;
   bloq.addEventListener("touchstart",e=>{ y0=e.touches[0].clientY; dy=0; bloq.style.transition="none"; },{passive:true});
@@ -117,6 +117,35 @@ if(mobile()){
    MESA
    ========================================================================== */
 #mesa{position:fixed;inset:0;z-index:10}
+.item-mesa .pilha{position:absolute;left:50%;top:.55rem;width:78px;height:40px;transform:translateX(-50%);pointer-events:none}
+.item-mesa .pilha img{position:absolute;left:8px;top:0;width:62px;height:40px;object-fit:cover;border-radius:3px;
+  border:1px solid rgba(232,205,160,.35);box-shadow:0 4px 10px rgba(0,0,0,.5);transition:transform .5s ease}
+.item-mesa .pilha img:nth-child(1){transform:translate(-9px,-6px) rotate(-9deg)}
+.item-mesa .pilha img:nth-child(2){transform:translate(9px,-9px) rotate(7deg)}
+.item-mesa .pilha img:nth-child(3){transform:translate(0,-13px) rotate(-1deg)}
+.item-mesa:hover .pilha img:nth-child(1){transform:translate(-16px,-14px) rotate(-14deg)}
+.item-mesa:hover .pilha img:nth-child(2){transform:translate(16px,-17px) rotate(12deg)}
+.item-mesa:hover .pilha img:nth-child(3){transform:translate(0,-24px) rotate(-2deg)}
+.item-mesa svg{position:relative}
+#destaques{position:fixed;inset:0;z-index:12;pointer-events:none}
+.destaque{position:absolute;left:var(--x);top:var(--y);width:var(--w);pointer-events:auto;cursor:pointer;
+  display:flex;flex-direction:column;padding:0;border:1px solid rgba(232,205,160,.22);border-radius:10px;overflow:hidden;
+  background:rgba(14,11,8,.92);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);
+  transform:rotate(var(--r));opacity:0;animation:nasce 1.2s ease forwards;animation-delay:var(--d);
+  transition:transform .5s ease,box-shadow .5s ease;color:var(--ivory);text-align:left;font:inherit}
+.destaque:hover,.destaque:focus-visible{outline:none;transform:rotate(0deg) translateY(-6px) scale(1.02);z-index:2;
+  box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(232,205,160,.45)}
+.destaque .barra{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border-bottom:1px solid rgba(232,205,160,.12)}
+.destaque .barra i{width:9px;height:9px;border-radius:50%;background:rgba(232,205,160,.28)}
+.destaque .barra i:first-child{background:var(--bronze-hi)}
+.destaque .barra b{font-family:var(--disp);font-weight:400;font-size:1rem;margin-left:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.destaque .quadro{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#000}
+.destaque .quadro video,.destaque .quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.destaque .quadro img.lento{animation:respira 18s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.08)}}
+.destaque .rodape{padding:.5rem .8rem .6rem;font-family:var(--disp);font-style:italic;font-size:.95rem;color:var(--ivory-dim)}
+@media (min-width:761px){ .dock-item.so-celular,#dock .sep{display:none} }
+
 .item-mesa{position:absolute;left:var(--x);top:var(--y);
   transform:translate(-50%,-50%) rotate(var(--r,0deg));
   display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:1rem;width:160px;
@@ -126,7 +155,7 @@ if(mobile()){
   filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));transition:filter .5s,transform .5s}
 .item-mesa.doc svg,.item-mesa.filme svg{width:56px;height:70px}
 .item-mesa.doc .nome,.item-mesa.filme .nome{white-space:nowrap}
-.item-mesa .nome{font-family:var(--disp);font-style:italic;font-size:1.12rem;line-height:1.15;text-align:center;
+.item-mesa .nome{font-family:var(--disp);font-style:italic;font-size:1.28rem;line-height:1.15;text-align:center;
   color:var(--ivory);text-shadow:0 1px 10px rgba(0,0,0,.8);padding:.1rem .55rem;border-radius:4px;transition:color .4s}
 .item-mesa:hover,.item-mesa:focus-visible{outline:none;transform:translate(-50%,-50%) rotate(0deg)}
 .item-mesa:hover .nome,.item-mesa:focus-visible .nome{color:var(--bronze-hi)}
@@ -366,13 +395,21 @@ if(mobile()){
   #menu .item,#menu .icones{display:none}
   #mesa{position:fixed;inset:0;overflow-y:auto;padding:calc(var(--menu-h) + 3.5vh) 5vw 24vh;
     display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem .4rem;align-content:start;justify-items:center}
-  .item-mesa{position:static;transform:none;width:auto;padding:.3rem}
+  .item-mesa{position:relative;left:auto;top:auto;transform:none;width:auto;padding:.3rem}
   .item-mesa:hover,.item-mesa:focus-visible{transform:none}
   .item-mesa svg{width:58px;height:48px}
   .item-mesa.doc svg,.item-mesa.filme svg{width:42px;height:54px}
   .item-mesa .nome{font-size:.98rem;max-width:30vw;overflow-wrap:anywhere}
   .item-mesa.doc .nome,.item-mesa.filme .nome{white-space:normal}
   .so-mobile{display:flex}
+  #destaques.tira{position:static;inset:auto;grid-column:1/-1;justify-self:stretch;width:100%;min-width:0;margin:0 0 .6rem;pointer-events:auto}
+  #destaques.tira .trilho{width:100%;display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
+  #destaques.tira .trilho::-webkit-scrollbar{display:none}
+  #destaques.tira .destaque{position:relative;left:auto;top:auto;flex:0 0 84%;width:auto;transform:none;scroll-snap-align:start}
+  #destaques.tira .destaque:hover{transform:none}
+  .item-mesa .pilha{top:.15rem;width:58px;height:30px}
+  .item-mesa .pilha img{width:46px;height:30px;left:6px}
+
   .item-mesa .tile{width:58px;height:58px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;
     color:var(--bronze-hi);background:linear-gradient(160deg,rgba(74,51,30,.95),rgba(24,17,10,.98));
     border:1px solid rgba(232,205,160,.16);box-shadow:inset 0 1px 0 rgba(232,205,160,.14),0 8px 18px rgba(0,0,0,.5)}
@@ -724,6 +761,13 @@ const CONFIG = {
   ],
 
   /* dock: app (abre janela) ou link (nova aba). so:"desktop" = não aparece no celular */
+  /* trabalhos abertos na mesa (computador) e no topo da tela inicial (celular) */
+  destaques:[
+    {id:"rubel-orquestra"},
+    {id:"mariah-nala-vfx", video:"img/vfx/clips/mariah-banner.mp4"},
+    {id:"the-nightmare"},
+    {id:"gloria-baile-sephora", video:"img/vfx/clips/gloria-corvo.mp4"},
+  ],
   dock:[
     {nome:"Trabalhos", app:"finder", icone:"fa-solid fa-folder"},
     {nome:"Música",    app:"musica", icone:"fa-solid fa-music"},
@@ -745,7 +789,7 @@ const CONFIG = {
   projetos:[
     {id:"a-oferta",       nome:"A Oferta",                      quem:"",                      papel:"direção · direção criativa · pós-produção · AI Artwork",  prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/Dd937XmBGmV/"}]},
     {id:"fmr",            nome:"Fragmento de Memória Remota",   quem:"Alceu",                 papel:"direção criativa · produção musical · AI Artwork", prod:"bgReal",       ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"spotify", album:"060l8cQR4P3aUyMJjzgC2A", titulo:"EP · 2026 · bgReal"}]},
-    {id:"rubel-orquestra",nome:"Rubel & Orquestra (Ao Vivo) - Filme Completo",quem:"Rubel",                 papel:"direção de cena",                                     prod:"",             ano:2026, pastas:["direcao"], capa:"https://i.ytimg.com/vi/fXZ4t5vpV7k/hqdefault.jpg", pecas:[{tipo:"youtube", id:"fXZ4t5vpV7k"}]},
+    {id:"rubel-orquestra",nome:"Rubel & Orquestra (Ao Vivo) - Filme Completo",quem:"Rubel",                 papel:"direção de cena",                                     prod:"",             ano:2026, pastas:["direcao"], pecas:[{tipo:"youtube", id:"fXZ4t5vpV7k"}]},
     {id:"carol-biazin-bh",nome:"Carol Biazin - BH",             quem:"Carol Biazin",          papel:"direção de cena",                                     prod:"Puritana",     ano:2026, pastas:["direcao"],                    pecas:[{tipo:"youtube", id:"5ga-feUb1cU"}]},
     {id:"deixa-os-garoto",nome:"Deixa os Garoto Brincar",       quem:"EA Sports FC",          papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaSqVArsjN1/"}]},
     {id:"the-nightmare",  nome:"The Nightmare",                 quem:"Blizzard",              papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaDy5N8swrI/"}]},
@@ -1024,7 +1068,7 @@ traduz();
 /* --- Entrada (computador) --- */
 (function(){
   const ent=$("#entrada"); if(!ent) return;
-  if(mobile()){ ent.remove(); return; }
+  ent.remove(); return;
   document.body.classList.add("entrando");
   let saiu=false;
   function entrar(){
@@ -1039,7 +1083,7 @@ traduz();
 })();
 
 function desbloquear(){ if(bloq.classList.contains("saindo")) return; bloq.classList.add("saindo"); document.body.classList.remove("bloqueado"); setTimeout(()=>bloq.remove(),700); }
-if(mobile()){
+if(false){
   document.body.classList.add("bloqueado");
   let y0=0, dy=0;
   bloq.addEventListener("touchstart",e=>{ y0=e.touches[0].clientY; dy=0; bloq.style.transition="none"; },{passive:true});
@@ -1052,12 +1096,20 @@ if(mobile()){
    MESA
    ========================================================================== */
 const mesa=$("#mesa");
+function imgCadeia(cands,cls){
+  const l=cands.filter(Boolean); if(!l.length) return "";
+  return `<img class="${cls||""}" src="${l[0]}" data-c='${JSON.stringify(l.slice(1))}' alt="" loading="lazy" onerror="const r=JSON.parse(this.dataset.c||'[]');if(r.length){this.dataset.c=JSON.stringify(r.slice(1));this.src=r[0];}else this.remove()">`;
+}
+function capasDaArea(area,n){
+  return CONFIG.projetos.filter(p=>(p.pastas||[]).includes(area)).map(p=>capasDe(p).filter(Boolean)).filter(c=>c.length).slice(0,n);
+}
 CONFIG.mesa.forEach((it,i)=>{
   const el=document.createElement("button");
   el.className=`item-mesa ${it.tipo}`;
   el.style.setProperty("--x",it.x+"%"); el.style.setProperty("--y",it.y+"%");
   el.style.setProperty("--r",(it.r||0)+"deg"); el.style.setProperty("--d",(0.2+i*0.14)+"s");
-  el.innerHTML = ICONES[it.tipo] + `<span class="nome">${it.nome}</span>`;
+  const pilha = (it.tipo==="pasta" && it.abre && it.abre.area) ? capasDaArea(it.abre.area,3) : [];
+  el.innerHTML = (pilha.length?`<span class="pilha">${pilha.map(c=>imgCadeia(c)).join("")}</span>`:"") + ICONES[it.tipo] + `<span class="nome">${it.nome}</span>`;
   el.addEventListener("click",()=>{
     document.querySelectorAll(".item-mesa.selecionado").forEach(x=>x.classList.remove("selecionado"));
     el.classList.add("selecionado");
@@ -1065,6 +1117,23 @@ CONFIG.mesa.forEach((it,i)=>{
   });
   mesa.appendChild(el);
 });
+/* destaques: janelas abertas na mesa / faixa no topo do celular */
+(function(){
+  const lista=(CONFIG.destaques||[]).map(d=>({...d,p:CONFIG.projetos.find(x=>x.id===d.id)})).filter(d=>d.p);
+  if(!lista.length) return;
+  const pos=[{x:17,y:9,w:30,r:-.6},{x:50,y:11,w:30,r:.5},{x:18.5,y:51,w:30,r:.4},{x:51.5,y:52.5,w:30,r:-.5}];
+  const caixa=document.createElement("div"); caixa.id="destaques";
+  lista.forEach((d,i)=>{
+    const q=pos[i%pos.length], p=d.p;
+    const el=document.createElement("button");
+    el.className="destaque"; el.style.cssText=`--x:${q.x}%;--y:${q.y}%;--w:${q.w}vw;--r:${q.r}deg;--d:${(.5+i*.18)}s`;
+    const midia = d.video ? `<video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video>` : imgCadeia(capasDe(p),"lento");
+    el.innerHTML=`<span class="barra"><i></i><i></i><i></i><b>${p.nome}</b></span><span class="quadro">${midia}</span><span class="rodape">${[p.quem,p.papel].filter(Boolean).join(" / ")}</span>`;
+    el.addEventListener("click",()=>abrirProjeto(p));
+    caixa.appendChild(el);
+  });
+  if(mobile()){ caixa.classList.add("tira"); const t=document.createElement("div"); t.className="trilho"; while(caixa.firstChild) t.appendChild(caixa.firstChild); caixa.appendChild(t); mesa.prepend(caixa); } else document.body.appendChild(caixa);
+})();
 /* no celular, os atalhos externos entram na tela inicial */
 CONFIG.dock.filter(d=>d.link&&!["instagram","youtube","spotify"].includes(d.link)).forEach((d,i)=>{
   const a=document.createElement("a");
@@ -1081,7 +1150,7 @@ const dock=$("#dock");
 CONFIG.dock.forEach(d=>{
   if(d.sep){ const s=document.createElement("span"); s.className="sep"; dock.appendChild(s); return; }
   const el=document.createElement(d.link?"a":"button");
-  el.className="dock-item"+(d.so==="desktop"?" so-desktop":"");
+  el.className="dock-item"+(d.so==="desktop"?" so-desktop":"")+(d.app?" so-celular":"");
   el.setAttribute("aria-label",d.nome);
   el.innerHTML=`<span class="tile" data-letra="${d.nome[0]}"><i class="${d.icone}" aria-hidden="true"></i></span><span class="rotulo">${d.nome}</span>`;
   if(d.link){ el.href=CONFIG.links[d.link]||"#"; el.target="_blank"; el.rel="noopener"; }
