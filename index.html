@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Santo Alceu · Diretor de cena, diretor criativo e artista visual</title>
@@ -53,10 +54,10 @@ button{font:inherit;color:inherit;background:none;border:0}
 #fundo{position:fixed;inset:0;z-index:1;pointer-events:none}
 #fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transition:opacity 2.4s ease;filter:saturate(.92)}
-#fundo video.pronto{opacity:.62}
+#fundo video.pronto{opacity:.9}
 #fundo::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(5,4,3,.55),rgba(5,4,3,.15) 30%,rgba(5,4,3,.2) 70%,rgba(5,4,3,.7)),
-             radial-gradient(80% 70% at 50% 45%,transparent,rgba(5,4,3,.45))}
+  background:linear-gradient(to bottom,rgba(5,4,3,.42),rgba(5,4,3,0) 22%,rgba(5,4,3,0) 72%,rgba(5,4,3,.55)),
+             radial-gradient(90% 80% at 50% 45%,transparent,rgba(5,4,3,.28))}
 
 /* ---------- luz e cursor (assinatura) ---------- */
 #luz{position:fixed;inset:0;pointer-events:none;z-index:71;
@@ -81,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0}
 #menu{position:fixed;top:0;left:0;right:0;height:var(--menu-h);z-index:40;
   display:flex;align-items:center;gap:.2rem;padding:0 1rem;
   background:var(--vidro);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--hairline-lo);font-family:var(--disp);font-size:1.02rem}
+  border-bottom:1px solid var(--hairline-lo);font-family:var(--disp);font-size:1.12rem}
 #menu .marca{display:flex;align-items:center;gap:.6rem;letter-spacing:.2em;text-transform:uppercase;
   color:var(--bronze-hi);font-size:.92rem;padding:.3rem .7rem;margin-right:.6rem;text-decoration:none}
 #menu .item{padding:.3rem .7rem;border-radius:5px;color:var(--ivory);transition:background .3s}
@@ -104,7 +105,7 @@ function ticBloq(){
 }
 ticBloq(); setInterval(ticBloq,15000);
 function desbloquear(){ if(bloq.classList.contains("saindo")) return; bloq.classList.add("saindo"); document.body.classList.remove("bloqueado"); setTimeout(()=>bloq.remove(),700); }
-if(mobile()){
+if(false){
   document.body.classList.add("bloqueado");
   let y0=0, dy=0;
   bloq.addEventListener("touchstart",e=>{ y0=e.touches[0].clientY; dy=0; bloq.style.transition="none"; },{passive:true});
@@ -117,6 +118,35 @@ if(mobile()){
    MESA
    ========================================================================== */
 #mesa{position:fixed;inset:0;z-index:10}
+.item-mesa .pilha{position:absolute;left:50%;top:.55rem;width:78px;height:40px;transform:translateX(-50%);pointer-events:none}
+.item-mesa .pilha img{position:absolute;left:8px;top:0;width:62px;height:40px;object-fit:cover;border-radius:3px;
+  border:1px solid rgba(232,205,160,.35);box-shadow:0 4px 10px rgba(0,0,0,.5);transition:transform .5s ease}
+.item-mesa .pilha img:nth-child(1){transform:translate(-9px,-6px) rotate(-9deg)}
+.item-mesa .pilha img:nth-child(2){transform:translate(9px,-9px) rotate(7deg)}
+.item-mesa .pilha img:nth-child(3){transform:translate(0,-13px) rotate(-1deg)}
+.item-mesa:hover .pilha img:nth-child(1){transform:translate(-16px,-14px) rotate(-14deg)}
+.item-mesa:hover .pilha img:nth-child(2){transform:translate(16px,-17px) rotate(12deg)}
+.item-mesa:hover .pilha img:nth-child(3){transform:translate(0,-24px) rotate(-2deg)}
+.item-mesa svg{position:relative}
+#destaques{position:fixed;inset:0;z-index:12;pointer-events:none}
+.destaque{position:absolute;left:var(--x);top:var(--y);width:var(--w);pointer-events:auto;cursor:pointer;
+  display:flex;flex-direction:column;padding:0;border:1px solid rgba(232,205,160,.22);border-radius:10px;overflow:hidden;
+  background:rgba(14,11,8,.92);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);
+  transform:rotate(var(--r));opacity:0;animation:nasce 1.2s ease forwards;animation-delay:var(--d);
+  transition:transform .5s ease,box-shadow .5s ease;color:var(--ivory);text-align:left;font:inherit}
+.destaque:hover,.destaque:focus-visible{outline:none;transform:rotate(0deg) translateY(-6px) scale(1.02);z-index:2;
+  box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(232,205,160,.45)}
+.destaque .barra{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border-bottom:1px solid rgba(232,205,160,.12)}
+.destaque .barra i{width:9px;height:9px;border-radius:50%;background:rgba(232,205,160,.28)}
+.destaque .barra i:first-child{background:var(--bronze-hi)}
+.destaque .barra b{font-family:var(--disp);font-weight:400;font-size:1rem;margin-left:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.destaque .quadro{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#000}
+.destaque .quadro video,.destaque .quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.destaque .quadro img.lento{animation:respira 18s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.08)}}
+.destaque .rodape{padding:.5rem .8rem .6rem;font-family:var(--disp);font-style:italic;font-size:.95rem;color:var(--ivory-dim)}
+@media (min-width:761px){ .dock-item.so-celular,#dock .sep{display:none} }
+
 .item-mesa{position:absolute;left:var(--x);top:var(--y);
   transform:translate(-50%,-50%) rotate(var(--r,0deg));
   display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:1rem;width:160px;
@@ -126,7 +156,7 @@ if(mobile()){
   filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));transition:filter .5s,transform .5s}
 .item-mesa.doc svg,.item-mesa.filme svg{width:56px;height:70px}
 .item-mesa.doc .nome,.item-mesa.filme .nome{white-space:nowrap}
-.item-mesa .nome{font-family:var(--disp);font-style:italic;font-size:1.12rem;line-height:1.15;text-align:center;
+.item-mesa .nome{font-family:var(--disp);font-style:italic;font-size:1.28rem;line-height:1.15;text-align:center;
   color:var(--ivory);text-shadow:0 1px 10px rgba(0,0,0,.8);padding:.1rem .55rem;border-radius:4px;transition:color .4s}
 .item-mesa:hover,.item-mesa:focus-visible{outline:none;transform:translate(-50%,-50%) rotate(0deg)}
 .item-mesa:hover .nome,.item-mesa:focus-visible .nome{color:var(--bronze-hi)}
@@ -184,7 +214,9 @@ if(mobile()){
   border-bottom:1px solid var(--hairline-lo);background:rgba(232,205,160,.025);touch-action:none;user-select:none}
 .semaforo{display:flex;gap:.5rem}
 .semaforo button{width:12px;height:12px;border-radius:50%;border:1px solid var(--bronze);padding:0;transition:background .3s,border-color .3s}
-.semaforo .fechar{background:var(--bronze-hi);border-color:var(--bronze-hi)}
+.semaforo .fechar{background:var(--bronze-hi);border-color:var(--bronze-hi);position:relative}
+.semaforo .fechar::before,.semaforo .fechar::after{content:"";position:absolute;left:50%;top:50%;width:58%;height:1.5px;border-radius:1px;background:#1a120a;transform:translate(-50%,-50%) rotate(45deg)}
+.semaforo .fechar::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .semaforo .cheia-btn:hover{background:rgba(232,205,160,.35)}
 .semaforo .fechar:hover{background:var(--bronze)}
 .semaforo button:focus-visible{outline:1px solid var(--bronze-hi);outline-offset:3px}
@@ -206,7 +238,7 @@ if(mobile()){
   letter-spacing:.06em;margin:.7rem .6rem .35rem}
 .lateral h4:first-child{margin-top:0}
 .lateral .nav{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.42rem .6rem;
-  border-radius:6px;color:var(--ivory-dim);font-size:.98rem;line-height:1.2;transition:background .3s,color .3s}
+  border-radius:6px;color:var(--ivory-dim);font-size:1.06rem;line-height:1.2;transition:background .3s,color .3s}
 .lateral .nav i{width:1.1rem;text-align:center;font-size:.85rem;color:var(--bronze)}
 .lateral .nav:hover{background:rgba(232,205,160,.06);color:var(--ivory)}
 .lateral .nav.ativo{background:rgba(154,113,72,.28);color:var(--bronze-hi)}
@@ -216,7 +248,7 @@ if(mobile()){
   border-bottom:1px solid var(--hairline-lo);position:sticky;top:0;background:rgba(10,8,5,.92);z-index:2}
 .cabecalho .trilha{font-family:var(--disp);font-size:1.25rem}
 .cabecalho .trilha span{color:var(--ivory-dim)}
-.cabecalho .contagem{font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:.95rem}
+.cabecalho .contagem{font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:1.02rem}
 
 /* --- Finder: lista de projetos --- */
 .linha{display:grid;grid-template-columns:46px 1fr auto;gap:1rem;align-items:center;width:100%;text-align:left;
@@ -237,13 +269,15 @@ if(mobile()){
 .linha:hover .seta{border-color:var(--bronze);color:var(--bronze-hi)}
 .vazio{padding:3rem 1.4rem;font-family:var(--disp);font-style:italic;color:var(--ivory-dim)}
 /* modo ícones */
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:1.5rem 1.2rem;padding:1.3rem 1.4rem 2rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1.9rem 1.4rem;padding:1.5rem 1.6rem 2.4rem}
 .cartao{display:flex;flex-direction:column;gap:.45rem;text-align:left;padding:0;border-radius:8px}
 .cartao .thumb{position:relative;aspect-ratio:16/9;border-radius:7px;overflow:hidden;border:1px solid var(--hairline);
   background:radial-gradient(70% 100% at 50% 0%,rgba(232,205,160,.06),transparent 60%),var(--void-2);
   display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s}
 .cartao .thumb .mg{font-family:var(--disp);font-size:1.6rem;letter-spacing:.08em;color:var(--bronze)}
 .cartao .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95);transition:transform 1s ease}
+.cartao .thumb video.loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.cartao .thumb video.loop.tocando{opacity:1}
 .cartao .play-mini{position:absolute;right:.55rem;bottom:.55rem;width:30px;height:30px;border-radius:50%;background:rgba(5,4,3,.7);
   border:1px solid rgba(232,205,160,.35);display:flex;align-items:center;justify-content:center;color:var(--bronze-hi);font-size:.65rem;
   opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
@@ -251,8 +285,8 @@ if(mobile()){
 .cartao:hover .thumb img{transform:scale(1.035)}
 .cartao:hover .play-mini,.cartao:focus-visible .play-mini{opacity:1;transform:none}
 .cartao:focus-visible{outline:none}
-.cartao .nome{font-family:var(--disp);font-size:1.2rem;line-height:1.15;color:var(--ivory)}
-.cartao .meta{font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:.92rem;line-height:1.3}
+.cartao .nome{font-family:var(--disp);font-size:1.32rem;line-height:1.15;color:var(--ivory)}
+.cartao .meta{font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:1rem;line-height:1.3}
 .alternador{display:inline-flex;margin-left:.9rem;border:1px solid var(--hairline);border-radius:6px;overflow:hidden;vertical-align:middle}
 .alternador button{width:30px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--ivory-dim);font-size:.8rem;transition:background .3s,color .3s}
 .alternador button.ativo{background:rgba(154,113,72,.3);color:var(--bronze-hi)}
@@ -274,6 +308,18 @@ if(mobile()){
 .faixa{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.8rem;align-items:baseline;padding:.55rem 1.4rem;
   border-bottom:1px solid var(--hairline-lo);font-family:var(--disp);font-size:1.1rem}
 .faixa .n{color:var(--ivory-dim);font-variant-numeric:tabular-nums;font-size:.95rem}
+.faixa .tocar{position:relative;display:flex;align-items:center;justify-content:flex-start;width:2.2rem;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.faixa .tocar i{position:absolute;left:.1rem;font-size:.8rem;color:var(--bronze-hi);opacity:0;transition:opacity .25s}
+.faixa .tocar .n{transition:opacity .25s}
+.faixa.tocavel:hover .tocar .n,.faixa.tocando .tocar .n{opacity:0}
+.faixa.tocavel:hover .tocar i,.faixa.tocando .tocar i{opacity:1}
+.faixa .tocar[disabled]{cursor:default}
+#idioma{display:flex;gap:.15rem;background:none;border:1px solid var(--hairline);border-radius:20px;padding:.12rem .25rem;font-family:var(--disp);font-style:normal;font-size:.82rem;letter-spacing:.08em;color:var(--ivory-dim);cursor:pointer}
+#idioma span{padding:.05rem .4rem;border-radius:12px;transition:background .3s,color .3s}
+#idioma span.ativo{background:rgba(154,113,72,.4);color:var(--bronze-hi)}
+#fundo,#mesa{transition:filter .6s ease,opacity .6s ease}
+body.app-aberto #fundo{filter:brightness(.38) blur(2px)}
+body.app-aberto #mesa,body.app-aberto #destaques{opacity:.35}
 .faixa .dur{color:var(--ivory-dim);font-style:italic;font-size:.95rem;font-variant-numeric:tabular-nums}
 .faixa.destaque .t{color:var(--bronze-hi)}
 .secao{padding:1rem 1.4rem .3rem;font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:.95rem;letter-spacing:.06em}
@@ -315,7 +361,7 @@ if(mobile()){
 .nota-item .t{font-family:var(--disp);font-size:1.1rem;color:var(--ivory)}
 .nota-item .p{font-size:.88rem;color:var(--ivory-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nota-item .p time{color:var(--bronze);margin-right:.4rem;font-style:italic}
-.nota{padding:1.6rem 1.9rem 2.4rem;max-width:66ch}
+.nota{padding:1.8rem 2.2rem 2.6rem;max-width:62ch;font-size:1.08rem}
 .nota .data{text-align:center;font-family:var(--disp);font-style:italic;color:var(--ivory-dim);font-size:.9rem;margin-bottom:1rem}
 .nota h3{font-family:var(--disp);font-weight:400;font-size:1.8rem;line-height:1.1;margin-bottom:1rem}
 .nota p{margin-bottom:1rem}
@@ -347,6 +393,17 @@ if(mobile()){
 .peca .externa{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--disp);
   font-style:italic;font-size:1.1rem;color:var(--bronze-hi);text-decoration:none}
 .legenda-vazia{font-family:var(--disp);font-style:italic;color:var(--ivory-dim)}
+.peca.trechos{margin-top:-1rem}
+.peca.trechos .cab{margin:0 0 .9rem;font-family:var(--disp);font-style:italic;font-size:1.1rem;color:var(--ivory-dim)}
+.peca.trechos .grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.peca.trechos figure{margin:0;position:relative}
+.peca.trechos .quadro{aspect-ratio:4/3;border:1px solid var(--hairline);background:var(--void-2);overflow:hidden}
+.peca.trechos img,.peca.trechos video{width:100%;height:100%;object-fit:cover;display:block}
+.peca.trechos figcaption{position:absolute;left:0;right:0;top:0;padding:.75rem .9rem 2rem;display:flex;gap:.7rem;align-items:baseline;background:linear-gradient(to bottom,rgba(10,8,6,.78),rgba(10,8,6,0));pointer-events:none}
+.peca.trechos .n{font-size:.72rem;letter-spacing:.16em;color:var(--bronze-hi)}
+.peca.trechos .t{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
+.peca.trechos li:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:760px){.peca.trechos .grade{grid-template-columns:1fr;gap:.8rem}}
 
 /* ==========================================================================
    CELULAR — a mesa vira tela inicial; as janelas viram apps de tela cheia
@@ -356,13 +413,27 @@ if(mobile()){
   #menu .item,#menu .icones{display:none}
   #mesa{position:fixed;inset:0;overflow-y:auto;padding:calc(var(--menu-h) + 3.5vh) 5vw 24vh;
     display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem .4rem;align-content:start;justify-items:center}
-  .item-mesa{position:static;transform:none;width:auto;padding:.3rem}
+  .item-mesa{position:relative;left:auto;top:auto;transform:none;width:auto;padding:.3rem}
   .item-mesa:hover,.item-mesa:focus-visible{transform:none}
   .item-mesa svg{width:58px;height:48px}
   .item-mesa.doc svg,.item-mesa.filme svg{width:42px;height:54px}
   .item-mesa .nome{font-size:.98rem;max-width:30vw;overflow-wrap:anywhere}
   .item-mesa.doc .nome,.item-mesa.filme .nome{white-space:normal}
   .so-mobile{display:flex}
+  .grade{grid-template-columns:repeat(2,1fr);gap:1.2rem .8rem;padding:1rem 4vw 6rem}
+  .cartao .nome{font-size:1.05rem}
+  .cartao .meta{font-size:.9rem}
+  #idioma{font-size:.72rem}
+  #menu .marca{white-space:nowrap;letter-spacing:.14em;font-size:.82rem;margin-right:0;padding:.3rem .2rem}
+  #menu #relogio{display:none}
+  #destaques.tira{position:static;inset:auto;grid-column:1/-1;justify-self:stretch;width:100%;min-width:0;margin:0 0 .6rem;pointer-events:auto}
+  #destaques.tira .trilho{width:100%;display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
+  #destaques.tira .trilho::-webkit-scrollbar{display:none}
+  #destaques.tira .destaque{position:relative;left:auto;top:auto;flex:0 0 84%;width:auto;transform:none;scroll-snap-align:start}
+  #destaques.tira .destaque:hover{transform:none}
+  .item-mesa .pilha{top:.15rem;width:58px;height:30px}
+  .item-mesa .pilha img{width:46px;height:30px;left:6px}
+
   .item-mesa .tile{width:58px;height:58px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;
     color:var(--bronze-hi);background:linear-gradient(160deg,rgba(74,51,30,.95),rgba(24,17,10,.98));
     border:1px solid rgba(232,205,160,.16);box-shadow:inset 0 1px 0 rgba(232,205,160,.14),0 8px 18px rgba(0,0,0,.5)}
@@ -379,6 +450,7 @@ if(mobile()){
   .barra-titulo .titulo{text-align:left}
   .janela{background:var(--void)}
   .semaforo .cheia-btn{display:none}
+  .semaforo button{width:22px;height:22px}
   .app,.mail .app,.notas .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .lateral{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--hairline-lo);padding:.55rem .6rem;gap:.3rem}
   .lateral h4{display:none}
@@ -392,7 +464,7 @@ if(mobile()){
   .voltar{display:inline-flex;margin-bottom:1rem}
   .album-cab{grid-template-columns:110px 1fr;padding:1.1rem 5vw}
   .nota,.leitura,.linha,.faixa,.cabecalho,.grade{padding-left:5vw;padding-right:5vw}
-  .grade{grid-template-columns:1fr;gap:1.3rem}
+  .grade{grid-template-columns:repeat(2,1fr);gap:1.2rem .8rem}
   .cartao .play-mini{opacity:1;transform:none}
 }
 /* ---------- sem fonte de ícones (bloqueio de rede): iniciais no lugar dos glifos ---------- */
@@ -521,6 +593,7 @@ html.sem-icones .tile::after{content:attr(data-letra);font-family:var(--disp);fo
   <button class="item" data-app="mail" data-t="contato">Contato</button>
   <div class="dir">
     <span class="icones" id="menu-icones"></span>
+    <button id="idioma" aria-label="Idioma / Language"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
     <span id="relogio" aria-hidden="true"></span>
   </div>
 </div>
@@ -548,7 +621,7 @@ html.sem-icones .tile::after{content:attr(data-letra);font-family:var(--disp);fo
   </div>
   <button class="home-bar" aria-label="Voltar à tela inicial"></button>
 </section>
-<section class="janela finder" id="jan-finder" role="dialog" aria-label="Trabalhos" tabindex="-1" style="--jw:min(1080px,92vw)">
+<section class="janela finder" id="jan-finder" role="dialog" aria-label="Trabalhos" tabindex="-1" style="--jw:min(1240px,94vw)">
   <header class="barra-titulo">
     <div class="semaforo"><button class="fechar" aria-label="Fechar"></button><button class="min-btn" aria-label="Fechar"></button><button class="cheia-btn" aria-label="Tela cheia"></button></div>
     <div class="titulo"><b data-t="trabalhos">Trabalhos</b></div>
@@ -573,7 +646,7 @@ html.sem-icones .tile::after{content:attr(data-letra);font-family:var(--disp);fo
   </header>
   <div class="app">
     <aside class="lateral">
-      <h4>Biblioteca</h4>
+      <h4 data-t="biblioteca">Biblioteca</h4>
       <button class="nav ativo" data-vista="album"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i> Fragmento de Memória Remota</button>
       <button class="nav" data-vista="clipes"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Clipes</button>
     </aside>
@@ -608,11 +681,11 @@ html.sem-icones .tile::after{content:attr(data-letra);font-family:var(--disp);fo
 <section class="janela notas" id="jan-notas" role="dialog" aria-label="Sobre" tabindex="-1" style="--jw:min(820px,88vw)">
   <header class="barra-titulo">
     <div class="semaforo"><button class="fechar" aria-label="Fechar"></button><button class="min-btn" aria-label="Fechar"></button><button class="cheia-btn" aria-label="Tela cheia"></button></div>
-    <div class="titulo"><b>Notas</b></div>
+    <div class="titulo"><b data-t="notas">Notas</b></div>
     <div class="acoes"></div>
   </header>
   <div class="app">
-    <aside class="lateral" id="notas-lista"><h4>Notas</h4></aside>
+    <aside class="lateral" id="notas-lista"><h4 data-t="notas">Notas</h4></aside>
     <div class="painel"><article class="nota" id="nota-corpo"></article></div>
   </div>
   <button class="home-bar" aria-label="Voltar à tela inicial"></button>
@@ -628,7 +701,7 @@ html.sem-icones .tile::after{content:attr(data-letra);font-family:var(--disp);fo
 <div id="visor" role="dialog" aria-modal="true" aria-label="Projeto">
   <div class="topo">
     <div><h3 id="visor-titulo"></h3><p class="sub" id="visor-sub"></p></div>
-    <button id="fechar-visor">Fechar</button>
+    <button id="fechar-visor" data-t="fechar">Fechar</button>
   </div>
   <div class="pecas" id="visor-pecas"></div>
 </div>
@@ -653,6 +726,9 @@ const CONFIG = {
   /* papel de parede: um visualizer do FMR em loop, sem som.
      mp4 (H.264) leve — ideal até ~8 MB, 20–40 s, 1080p. poster = imagem antes de carregar. */
   fundo:{
+    /* vídeos do fundo, tocam em sequência com fusão (os do FMR) */
+    videos:["fundo/lua-de-metal.mp4","fundo/lua-visualizer-loop.mp4"],
+    trecho:9,                                      // segundos de cada um antes de fundir pro próximo
     video:"fundo/lua-de-metal.mp4",               // 16:9 — desktop
     videoMobile:"fundo/lua-de-metal-vertical.mp4", // 9:16 — celular (vazio → usa o de cima)
     poster:"fundo/poster.jpg",                     // imagem enquanto o vídeo carrega
@@ -689,11 +765,12 @@ const CONFIG = {
     {nome:"Direção",           tipo:"pasta", abre:{app:"finder",area:"direcao"},   x:8,  y:12},
     {nome:"Direção Criativa",  tipo:"pasta", abre:{app:"finder",area:"criativa"},  x:8,  y:30},
     {nome:"AI Projects",       tipo:"pasta", abre:{app:"finder",area:"arte"},      x:8,  y:48},
-    {nome:"director-reel.mov", tipo:"filme", abre:{visor:"reel"},                  x:8,  y:66},
-    {nome:"Sobre.txt",         tipo:"doc",   abre:{app:"notas"},                   x:8,  y:84},
-    {nome:"IA Archive",        tipo:"pasta", abre:{app:"finder",area:"galeria"},   x:91, y:12},
+    {nome:"AI VFX",            tipo:"pasta", abre:{app:"finder",area:"vfx"},       x:8,  y:66},
+    {nome:"IA Archive",        tipo:"pasta", abre:{app:"finder",area:"galeria"},   x:8,  y:84},
+    {nome:"Mídia",             tipo:"pasta", abre:{app:"midia",area:"animes"},     x:91, y:12},
     {nome:"umas merdas raras", tipo:"pasta", abre:{app:"finder",area:"raridades"}, x:91, y:30},
-    {nome:"Mídia",             tipo:"pasta", abre:{app:"midia",area:"animes"},     x:91, y:62},
+    {nome:"director-reel.mov", tipo:"filme", abre:{visor:"reel"},                  x:91, y:48},
+    {nome:"Sobre.txt",         tipo:"doc",   abre:{app:"notas"},                   x:91, y:66},
   ],
 
   /* áreas do Finder (ordem da barra lateral). "recentes" = tudo, do mais novo ao mais antigo */
@@ -702,6 +779,7 @@ const CONFIG = {
     {id:"direcao",  nome:"Direção",          icone:"fa-solid fa-clapperboard"},
     {id:"criativa", nome:"Direção Criativa", icone:"fa-solid fa-wand-magic-sparkles"},
     {id:"arte",     nome:"AI Projects",     icone:"fa-solid fa-wand-sparkles"},
+    {id:"vfx",      nome:"AI VFX",      icone:"fa-solid fa-layer-group"},
     {id:"galeria",  nome:"IA Archive",      icone:"fa-regular fa-images"},
     /* oculta até ter conteúdo: {id:"animes",   nome:"Animes que me moldaram", icone:"fa-solid fa-dragon",       pessoal:true}} */
     /* oculta até ter conteúdo: {id:"filmes",   nome:"Filmes favoritos",       icone:"fa-solid fa-film",         pessoal:true}} */
@@ -712,6 +790,8 @@ const CONFIG = {
   ],
 
   /* dock: app (abre janela) ou link (nova aba). so:"desktop" = não aparece no celular */
+  /* trabalhos abertos na mesa (computador) e no topo da tela inicial (celular) */
+  destaques:[],
   dock:[
     {nome:"Trabalhos", app:"finder", icone:"fa-solid fa-folder"},
     {nome:"Música",    app:"musica", icone:"fa-solid fa-music"},
@@ -733,14 +813,23 @@ const CONFIG = {
   projetos:[
     {id:"a-oferta",       nome:"A Oferta",                      quem:"",                      papel:"direção · direção criativa · pós-produção · AI Artwork",  prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/Dd937XmBGmV/"}]},
     {id:"fmr",            nome:"Fragmento de Memória Remota",   quem:"Alceu",                 papel:"direção criativa · produção musical · AI Artwork", prod:"bgReal",       ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"spotify", album:"060l8cQR4P3aUyMJjzgC2A", titulo:"EP · 2026 · bgReal"}]},
+    {id:"rubel-orquestra",nome:"Rubel & Orquestra (Ao Vivo) - Filme Completo",quem:"Rubel",                 papel:"direção de cena",                                     prod:"",             ano:2026, pastas:["direcao"], pecas:[{tipo:"youtube", id:"fXZ4t5vpV7k"},{tipo:"trechos", titulo:"storyboard de câmera", proporcao:"16/9", itens:[{url:"img/rubel/storyboard-01.jpg"},{url:"img/rubel/storyboard-02.jpg"},{url:"img/rubel/storyboard-03.jpg"},{url:"img/rubel/storyboard-04.jpg"},{url:"img/rubel/storyboard-05.jpg"},{url:"img/rubel/storyboard-06.jpg"},{url:"img/rubel/storyboard-07.jpg"}]}]},
     {id:"carol-biazin-bh",nome:"Carol Biazin - BH",             quem:"Carol Biazin",          papel:"direção de cena",                                     prod:"Puritana",     ano:2026, pastas:["direcao"],                    pecas:[{tipo:"youtube", id:"5ga-feUb1cU"}]},
     {id:"deixa-os-garoto",nome:"Deixa os Garoto Brincar",       quem:"EA Sports FC",          papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaSqVArsjN1/"}]},
     {id:"the-nightmare",  nome:"The Nightmare",                 quem:"Blizzard",              papel:"direção",                                             prod:"Bizzu",        ano:2026, pastas:["direcao"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DaDy5N8swrI/"}]},
+    {id:"mariah-nala-vfx", loop:"img/vfx/clips/mariah-banner.mp4",nome:"Mariah Nala", quem:"Mariah Nala · Sony Music", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx"], pecas:[
+      {tipo:"trechos", itens:[{video:"img/vfx/clips/mariah-calcada-da-fama.mp4", url:"img/vfx/mariah-calcada-da-fama.jpg", titulo:"calçada da fama"},{video:"img/vfx/clips/mariah-banner.mp4", url:"img/vfx/mariah-banner.jpg", titulo:"banner"}]}]},
+    {id:"gloria-baile-sephora", loop:"img/vfx/clips/gloria-corvo.mp4",nome:"Gloria Groove - Baile da Sephora", quem:"Gloria Groove · Sephora", papel:"VFX com IA", prod:"Puritana", ano:2026, pastas:["vfx","arte"], pecas:[
+      {tipo:"arquivo", src:"video/gloria-baile-sephora.mp4", poster:"img/vfx/gloria-corvo.jpg", proporcao:"4/3"},
+      {tipo:"trechos", itens:[{video:"img/vfx/clips/gloria-raiz-no-livro.mp4", url:"img/vfx/gloria-raiz-no-livro.jpg", titulo:"raiz no livro"},{video:"img/vfx/clips/gloria-corvo.mp4", url:"img/vfx/gloria-corvo.jpg", titulo:"corvo"},{video:"img/vfx/clips/gloria-eclipse.mp4", url:"img/vfx/gloria-eclipse.jpg", titulo:"eclipse"},{video:"img/vfx/clips/gloria-raiz-na-perna.mp4", url:"img/vfx/gloria-raiz-na-perna.jpg", titulo:"raiz na perna"}]}]},
+    {id:"tv-globinho-espias", loop:"img/vfx/clips/globinho-chao-abrindo.mp4",nome:"TV Globinho - Criança Esperança", quem:"TV Globo", papel:"VFX e transições com IA", prod:"", ano:2026, pastas:["vfx","arte"], pecas:[
+      {tipo:"arquivo", src:"video/tv-globinho-espias.mp4", poster:"img/vfx/globinho-estudios-globo.jpg", proporcao:"4/3"},
+      {tipo:"trechos", itens:[{video:"img/vfx/clips/globinho-estudios-globo.mp4", url:"img/vfx/globinho-estudios-globo.jpg", titulo:"abertura, Estúdios Globo"},{video:"img/vfx/clips/globinho-chao-abrindo.mp4", url:"img/vfx/globinho-chao-abrindo.jpg", titulo:"chão abrindo e queda nos tubos"},{video:"img/vfx/clips/globinho-dispositivos.mp4", url:"img/vfx/globinho-dispositivo-detector.jpg", titulo:"dispositivos"},{video:"img/vfx/clips/globinho-detector-de-memorias.mp4", url:"img/vfx/globinho-detector-de-memorias.jpg", titulo:"Detector de Memórias"},{video:"img/vfx/clips/globinho-ativador-de-infancia.mp4", url:"img/vfx/globinho-ativador-de-infancia.jpg", titulo:"Ativador de Infância"}]}]},
     {id:"barretao-nattan",nome:"Barretão do Nattan",            quem:"TV Globo",              papel:"AI Artwork",                                          prod:"Puritana.co",  ano:2026, pastas:["arte"],                       pecas:[{tipo:"instagram", url:"https://www.instagram.com/reel/DcL4fi6uzaQ/"}]},
     {id:"ciana-euro-tour",nome:"Ciana - Euro Tour 2026",        quem:"Ciana",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DW7N7cRkfBh/"}]},
     {id:"fragmentos",     nome:"Fragmentos de Memória",         quem:"Alceu",                 papel:"direção · direção criativa · edição · AI Artwork",    prod:"",             ano:2026, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DXXogIGD0sO/"}]},
     {id:"capa-lua",       nome:"Capa - Lua de Metal",           quem:"Alceu",                 papel:"direção criativa · pós-produção · AI Artwork",                     prod:"",             ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/Dafhf9HlsOI/"}]},
-    {id:"lua-visualizer", nome:"Lua de Metal (Visualizer)",     quem:"Alceu",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DalpV1iPDvB/"}]},
+    {id:"lua-visualizer", loop:"fundo/lua-visualizer-loop.mp4", nome:"Lua de Metal (Visualizer)",     quem:"Alceu",                 papel:"direção · direção criativa · pós-produção · AI Artwork",           prod:"",             ano:2026, pastas:["criativa","arte"],           pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DalpV1iPDvB/"}]},
     {id:"seara-mind",     nome:"Seara Mind Player",             quem:"Seara",                 papel:"direção",                                             prod:"Magma.cx",     ano:2025, pastas:["direcao"],                    pecas:[{tipo:"instagram", url:"https://www.instagram.com/magmacx/reel/DRxgHLKEctF/"}]},
     {id:"quente",         nome:"Quente",                        quem:"Amanda Sarmento",       papel:"direção · direção criativa",                          prod:"Clara Moneke", ano:2025, pastas:["direcao","criativa"],        pecas:[{tipo:"youtube", id:"ydK4cOHVVmc"}]},
     {id:"nao-vistos",     nome:"Não Vistos",                    quem:"Anciest Anger",         papel:"direção · direção criativa · AI Artwork",             prod:"Magma.cx",     ano:2025, pastas:["direcao","criativa","arte"], pecas:[{tipo:"instagram", url:"https://www.instagram.com/p/DWhiHFiRAcp/"}]},
@@ -862,6 +951,20 @@ const CONFIG = {
   ],
 
   /* notas (Sobre): escritas a partir do que o Alceu contou; corpo = parágrafos, aceita <em> */
+  notasEN:[
+    {titulo:"About", data:"Niterói, Brazil", corpo:[
+      "Alceu. Director, creative director and visual artist.",
+      "My vision comes from music. I was already a musician when I started directing music videos for my friends, to build a movement and a story for the people who were connected to me. That is how I got into images.",
+      "I believe music is one of the purest forms of magic we have. Making images for music is giving a feeling a body and translating it, so it can connect people to a message.",
+      "Then came advertising and film, and I realized I could build stories the way my favorite directors build them in cinema. That is what I want: to create worlds. Every brand and every artist speaks to its own audience, so my research goes deep into what each of them is trying to build.",
+      "In 2023 Baraúna and I made our duo official, <em>Filhos do Dono</em>. We had already been working together; since then we have co-directed advertising and music videos.",
+      "I produced the EP <em>Fragmento de Memória Remota</em> on my own to mark my creative vision. Having my own projects is how I exercise my freedom, and it helps me understand where the people I work with are starting from."]},
+    {titulo:"What I do", data:"services", corpo:[
+      "Direction (music videos, films, advertising).",
+      "Creative direction and visual identity for artists and brands.",
+      "AI Artwork: every moving or still image made with AI. Full music videos, inserts, b-roll, sets, covers, screen content for live shows.",
+      "Direction for live show films."]},
+  ],
   notas:[
     {titulo:"Sobre", data:"Niterói, RJ", corpo:[
       "Alceu. Diretor de cena, diretor criativo e artista visual.",
@@ -908,7 +1011,7 @@ const ICONES = {
 const $ = s=>document.querySelector(s);
 const mobile = ()=>matchMedia("(max-width:760px)").matches;
 const mono = nome => { const w=nome.replace(/( - |[—–(]).*$/,"").split(/\s+/).filter(x=>/^[\p{L}\d]/u.test(x)); return (w.length>1 ? w.slice(0,2).map(x=>x[0]).join("") : (w[0]||"").slice(0,2)).toUpperCase(); };
-const fichaCurta = p => [p.quem, p.papel, p.data, p.ano, p.obs].filter(Boolean).join(" · ");
+const fichaCurta = p => [p.quem, L(p.papel), p.data, p.ano, p.obs].filter(Boolean).join(" · ");
 /* candidatos a capa, em ordem: arquivo em capas/ → thumbnail do YouTube → (nada = monograma) */
 function capasDe(p){
   const c=[p.capa, p.id?`capas/${p.id}.jpg`:""];
@@ -925,7 +1028,7 @@ function imgCadeia(srcs,alt=""){
   srcs=srcs.filter(Boolean); if(!srcs.length) return "";
   return `<img src="${srcs[0]}" data-srcs="${srcs.join("|")}" data-i="0" alt="${alt}" loading="lazy" onerror="(function(e){const s=e.dataset.srcs.split('|');const i=(+e.dataset.i)+1;if(s[i]){e.dataset.i=i;e.src=s[i];}else e.remove();})(this)">`;
 }
-const fichaLonga = p => [p.quem, p.papel, p.prod, p.ano, p.obs].filter(Boolean).join(" · ");
+const fichaLonga = p => [p.quem, L(p.papel), p.prod, p.ano, p.obs].filter(Boolean).join(" · ");
 const porAno = lista => [...lista].sort((a,b)=>(b.ano||0)-(a.ano||0));
 const emPasta = (p,area) => area==="recentes" ? !p.pastas.includes("musica") && !p.pastas.includes("raridades") : p.pastas.includes(area);
 
@@ -933,7 +1036,23 @@ const emPasta = (p,area) => area==="recentes" ? !p.pastas.includes("musica") && 
 document.querySelectorAll("[data-link]").forEach(a=>{ const l=CONFIG.links[a.dataset.link]; if(l) a.href=l; });
 
 /* papel de parede */
-if(CONFIG.fundo.video){
+if((CONFIG.fundo.videos||[]).length>1){
+  const lista=CONFIG.fundo.videos, f=$("#fundo"); let i=0;
+  const mk=()=>{ const v=document.createElement("video"); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute("muted",""); v.preload="auto"; f.appendChild(v); return v; };
+  const a=mk(), b=mk(); let cur=a, nxt=b;
+  if(CONFIG.fundo.poster) a.poster=(mobile()&&CONFIG.fundo.posterMobile)?CONFIG.fundo.posterMobile:CONFIG.fundo.poster;
+  const carrega=(v,k)=>{ v.src=lista[k%lista.length]; v.load(); };
+  carrega(a,0); carrega(b,1);
+  const troca=()=>{
+    nxt.currentTime=0; nxt.play().catch(()=>{}); nxt.classList.add("pronto"); cur.classList.remove("pronto");
+    const velho=cur; cur=nxt; nxt=velho; i++;
+    setTimeout(()=>{ velho.pause(); carrega(velho,i+1); },2600);
+  };
+  a.addEventListener("playing",()=>a.classList.add("pronto"),{once:true});
+  a.play().catch(()=>{});
+  const ciclo=()=>setTimeout(()=>{ troca(); ciclo(); },(CONFIG.fundo.trecho||9)*1000);
+  ciclo();
+} else if(CONFIG.fundo.video){
   const v=document.createElement("video");
   v.muted=true; v.loop=true; v.playsInline=true; v.autoplay=true; v.setAttribute("muted","");
   const poster=(mobile() && CONFIG.fundo.posterMobile) ? CONFIG.fundo.posterMobile : CONFIG.fundo.poster;
@@ -977,17 +1096,27 @@ const I18N={
       midia:"Media",caixa:" · Inbox",deslize:"swipe up",escrever:" Write",entrada:"Inbox",enviar:"Send",
       nota:"I read this one.",enviada:"Sent. I'll get back to you.",falhou:"Didn't go through. Try WhatsApp?",
       voltar:"← Inbox",nome:"Name",email:"E-mail",mensagem:"Message",itens:"items",item:"item",
-      recentes:"Recent",favoritos:"Favorites",arquivo:"Archive",pessoal:"Personal",fecharTudo:"Close all"},
+      recentes:"Recent",favoritos:"Favorites",arquivo:"Archive",pessoal:"Personal",fecharTudo:"Close all",
+      notas:"Notes",biblioteca:"Library",clipes:"Music videos",ouvir:"Listen",fechar:"Close",vazia:"Empty folder. Soon.",
+      trilhaTrab:"Work ›",trilhaMus:"Music ›",trilhaMid:"Media ›"},
   es:{desktop:"Alceu",entrar:"Bienvenido",clique:"haz clic para entrar",trabalhos:"Trabajos",musica:"Música",sobre:"Sobre mí",contato:"Contacto",
       midia:"Medios",caixa:" · Bandeja de entrada",deslize:"desliza hacia arriba",escrever:" Escribir",entrada:"Entrada",enviar:"Enviar",
       nota:"Este lo leo yo.",enviada:"Enviado. Te respondo pronto.",falhou:"No salió. ¿Probamos por WhatsApp?",
       voltar:"← Entrada",nome:"Nombre",email:"E-mail",mensagem:"Mensaje",itens:"elementos",item:"elemento",
       recentes:"Recientes",favoritos:"Favoritos",arquivo:"Archivo",pessoal:"Personal",fecharTudo:"Cerrar todo"}
 };
-const IDIOMA=(()=>{ const l=(navigator.language||"pt").toLowerCase();
+const IDIOMA=(()=>{ try{ const e=localStorage.getItem("idioma"); if(e==="pt"||e==="en") return e; }catch{}
+  const l=(navigator.language||"pt").toLowerCase();
   if(l.startsWith("pt")) return "pt";
   if(l.startsWith("es")) return "es";
   return "en"; })();
+const EN_NOMES={"Recentes":"Recent","Direção":"Direction","Direção Criativa":"Creative Direction","IA Archive":"AI Archive",
+  "Mídia":"Media","umas merdas raras":"rare shit","Animes que me moldaram":"Anime that shaped me","Filmes favoritos":"Favorite films",
+  "Séries favoritas":"Favorite series","Shows e lives que amo":"Shows I love","Álbuns que me mudaram":"Albums that changed me",
+  "storyboard de câmera":"camera storyboard","Sobre.txt":"About.txt"};
+const EN_PAPEL=[["direção de cena","scene direction"],["direção criativa","creative direction"],["direção","direction"],["pós-produção","post-production"],
+  ["produção musical","music production"],["VFX e transições com IA","AI VFX and transitions"],["VFX com IA","AI VFX"],["montagem","editing"],["roteiro","writing"],["fotografia","cinematography"]];
+const L=t=>{ if(IDIOMA!=="en"||!t) return t; if(EN_NOMES[t]) return EN_NOMES[t]; let r=t; EN_PAPEL.forEach(([a,b])=>{ r=r.split(a).join(b); }); return r; };
 const T=(chave,padrao)=> (I18N[IDIOMA]&&I18N[IDIOMA][chave]) || padrao;
 function traduz(raiz){
   if(IDIOMA==="pt") return;
@@ -998,12 +1127,16 @@ function traduz(raiz){
   });
 }
 addEventListener("DOMContentLoaded",()=>traduz());
+(function(){ const b=document.getElementById("idioma"); if(!b) return;
+  b.querySelectorAll("[data-l]").forEach(x=>x.classList.toggle("ativo",x.dataset.l===(IDIOMA==="pt"?"pt":"en")));
+  b.addEventListener("click",()=>{ try{ localStorage.setItem("idioma",IDIOMA==="pt"?"en":"pt"); }catch{} location.reload(); });
+})();
 traduz();
 
 /* --- Entrada (computador) --- */
 (function(){
   const ent=$("#entrada"); if(!ent) return;
-  if(mobile()){ ent.remove(); return; }
+  ent.remove(); return;
   document.body.classList.add("entrando");
   let saiu=false;
   function entrar(){
@@ -1018,7 +1151,7 @@ traduz();
 })();
 
 function desbloquear(){ if(bloq.classList.contains("saindo")) return; bloq.classList.add("saindo"); document.body.classList.remove("bloqueado"); setTimeout(()=>bloq.remove(),700); }
-if(mobile()){
+if(false){
   document.body.classList.add("bloqueado");
   let y0=0, dy=0;
   bloq.addEventListener("touchstart",e=>{ y0=e.touches[0].clientY; dy=0; bloq.style.transition="none"; },{passive:true});
@@ -1031,12 +1164,20 @@ if(mobile()){
    MESA
    ========================================================================== */
 const mesa=$("#mesa");
+function imgCadeia2(cands,cls){
+  const l=cands.filter(Boolean); if(!l.length) return "";
+  return `<img class="${cls||""}" src="${l[0]}" data-c='${JSON.stringify(l.slice(1))}' alt="" loading="lazy" onerror="const r=JSON.parse(this.dataset.c||'[]');if(r.length){this.dataset.c=JSON.stringify(r.slice(1));this.src=r[0];}else this.remove()">`;
+}
+function capasDaArea(area,n){
+  return CONFIG.projetos.filter(p=>(p.pastas||[]).includes(area)).map(p=>capasDe(p).filter(Boolean)).filter(c=>c.length).slice(0,n);
+}
 CONFIG.mesa.forEach((it,i)=>{
   const el=document.createElement("button");
   el.className=`item-mesa ${it.tipo}`;
   el.style.setProperty("--x",it.x+"%"); el.style.setProperty("--y",it.y+"%");
   el.style.setProperty("--r",(it.r||0)+"deg"); el.style.setProperty("--d",(0.2+i*0.14)+"s");
-  el.innerHTML = ICONES[it.tipo] + `<span class="nome">${it.nome}</span>`;
+  const pilha = (it.tipo==="pasta" && it.abre && it.abre.area) ? capasDaArea(it.abre.area,3) : [];
+  el.innerHTML = (pilha.length?`<span class="pilha">${pilha.map(c=>imgCadeia2(c)).join("")}</span>`:"") + ICONES[it.tipo] + `<span class="nome">${L(it.nome)}</span>`;
   el.addEventListener("click",()=>{
     document.querySelectorAll(".item-mesa.selecionado").forEach(x=>x.classList.remove("selecionado"));
     el.classList.add("selecionado");
@@ -1044,6 +1185,23 @@ CONFIG.mesa.forEach((it,i)=>{
   });
   mesa.appendChild(el);
 });
+/* destaques: janelas abertas na mesa / faixa no topo do celular */
+(function(){
+  const lista=(CONFIG.destaques||[]).map(d=>({...d,p:CONFIG.projetos.find(x=>x.id===d.id)})).filter(d=>d.p);
+  if(!lista.length) return;
+  const pos=[{x:17,y:9,w:30,r:-.6},{x:50,y:11,w:30,r:.5},{x:18.5,y:51,w:30,r:.4},{x:51.5,y:52.5,w:30,r:-.5}];
+  const caixa=document.createElement("div"); caixa.id="destaques";
+  lista.forEach((d,i)=>{
+    const q=pos[i%pos.length], p=d.p;
+    const el=document.createElement("button");
+    el.className="destaque"; el.style.cssText=`--x:${q.x}%;--y:${q.y}%;--w:${q.w}vw;--r:${q.r}deg;--d:${(.5+i*.18)}s`;
+    const midia = d.video ? `<video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video>` : imgCadeia2(capasDe(p),"lento");
+    el.innerHTML=`<span class="barra"><i></i><i></i><i></i><b>${p.nome}</b></span><span class="quadro">${midia}</span><span class="rodape">${[p.quem,p.papel].filter(Boolean).join(" / ")}</span>`;
+    el.addEventListener("click",()=>abrirProjeto(p));
+    caixa.appendChild(el);
+  });
+  if(mobile()){ caixa.classList.add("tira"); const t=document.createElement("div"); t.className="trilho"; while(caixa.firstChild) t.appendChild(caixa.firstChild); caixa.appendChild(t); mesa.prepend(caixa); } else document.body.appendChild(caixa);
+})();
 /* no celular, os atalhos externos entram na tela inicial */
 CONFIG.dock.filter(d=>d.link&&!["instagram","youtube","spotify"].includes(d.link)).forEach((d,i)=>{
   const a=document.createElement("a");
@@ -1060,7 +1218,7 @@ const dock=$("#dock");
 CONFIG.dock.forEach(d=>{
   if(d.sep){ const s=document.createElement("span"); s.className="sep"; dock.appendChild(s); return; }
   const el=document.createElement(d.link?"a":"button");
-  el.className="dock-item"+(d.so==="desktop"?" so-desktop":"");
+  el.className="dock-item"+(d.so==="desktop"?" so-desktop":"")+(d.app?" so-celular":"");
   el.setAttribute("aria-label",d.nome);
   el.innerHTML=`<span class="tile" data-letra="${d.nome[0]}"><i class="${d.icone}" aria-hidden="true"></i></span><span class="rotulo">${d.nome}</span>`;
   if(d.link){ el.href=CONFIG.links[d.link]||"#"; el.target="_blank"; el.rel="noopener"; }
@@ -1164,7 +1322,7 @@ CONFIG.areas.filter(a=>!a.pessoal).forEach(a=>{
   if(a.secao && a.secao!==_secaoAtual){ _secaoAtual=a.secao; const h=document.createElement("h4"); h.textContent=a.secao==="Arquivo"?T("arquivo","Arquivo"):a.secao; fLateral.appendChild(h); }
   const b=document.createElement("button");
   b.className="nav"; b.dataset.area=a.id;
-  b.innerHTML=`<i class="${a.icone}" aria-hidden="true"></i> ${a.nome}`;
+  b.innerHTML=`<i class="${a.icone}" aria-hidden="true"></i> ${L(a.nome)}`;
   b.addEventListener("click",()=>finderMostrar(a.id));
   fLateral.appendChild(b);
 });
@@ -1178,13 +1336,16 @@ function linhaProjeto(p){
   b.addEventListener("click",()=>abrirProjeto(p));
   return b;
 }
+/* loops: tocam sozinhos só quando o cartão está na tela */
+const olhoLoop=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ v.play().then(()=>v.classList.add("tocando")).catch(()=>{}); } else v.pause(); }),{threshold:.25});
 function cartaoProjeto(p){
   const b=document.createElement("button");
   b.className="cartao";
-  b.innerHTML=`<span class="thumb"><span class="mg">${mono(p.nome)}</span>${imgCadeia(capasDe(p))}<span class="play-mini"><i class="fa-solid fa-play" aria-hidden="true"></i></span></span>
-    <span class="nome">${p.nome}</span><span class="meta">${fichaCurta(p)}</span>`;
+  b.innerHTML=`<span class="thumb"><span class="mg">${mono(p.nome)}</span>${imgCadeia(capasDe(p))}${p.loop?`<video class="loop" src="${p.loop}" muted loop playsinline preload="none"></video>`:""}<span class="play-mini"><i class="fa-solid fa-play" aria-hidden="true"></i></span></span>
+    <span class="nome">${p.nome}</span><span class="meta">${p.ano||""}</span>`;
   b.setAttribute("aria-label",`Abrir ${p.nome}`);
   b.addEventListener("click",()=>abrirProjeto(p));
+  const v=b.querySelector("video.loop"); if(v) olhoLoop.observe(v);
   return b;
 }
 let vistaFinder=localStorage.getItem("vista")||"icones";
@@ -1197,7 +1358,7 @@ function alternadorVista(onChange){
 }
 function renderProjetos(alvo,lista){
   alvo.innerHTML=""; alvo.className= vistaFinder==="icones" ? "grade" : "";
-  if(!lista.length){ alvo.innerHTML=`<p class="vazio">Pasta vazia. Em breve.</p>`; return; }
+  if(!lista.length){ alvo.innerHTML=`<p class="vazio">${T("vazia","Pasta vazia. Em breve.")}</p>`; return; }
   lista.forEach(p=>alvo.appendChild(vistaFinder==="icones"?cartaoProjeto(p):linhaProjeto(p)));
 }
 let areaAtual=null;
@@ -1205,7 +1366,7 @@ function finderMostrar(area){
   const a=CONFIG.areas.find(x=>x.id===area)||CONFIG.areas[0];
   areaAtual=a.id;
   fLateral.querySelectorAll(".nav").forEach(b=>b.classList.toggle("ativo",b.dataset.area===a.id));
-  $("#finder-trilha").innerHTML=`<span>Trabalhos ›</span> ${a.nome}`;
+  $("#finder-trilha").innerHTML=`<span>${T("trilhaTrab","Trabalhos ›")}</span> ${L(a.nome)}`;
   const lista=porAno(CONFIG.projetos.filter(p=>emPasta(p,a.id)));
   $("#finder-contagem").innerHTML=`${lista.length} ${lista.length===1?T("item","item"):T("itens","itens")}`;
   $("#finder-contagem").appendChild(alternadorVista(()=>finderMostrar(a.id)));
@@ -1223,7 +1384,7 @@ mPainel.innerHTML=`
       <div>
         <h3>Fragmento de Memória Remota</h3>
         <p class="sub"><span class="fleuron" aria-hidden="true"></span>EP · 23.07 · bgReal</p>
-        <a class="botao cheio" href="${CONFIG.links.ep}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Ouvir</a>
+        <a class="botao cheio" href="${CONFIG.links.ep}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> ${T("ouvir","Ouvir")}</a>
       </div>
     </div>
     <ol class="faixas">${CONFIG.faixas.map((f,i)=>`<li class="faixa ${f.arquivo?"tocavel":""}" data-i="${i}">
@@ -1245,7 +1406,7 @@ function musicaVista(v){
   if(v==="clipes"){
     const alvo=$("#vista-clipes");
     const clipes=porAno(CONFIG.projetos.filter(p=>p.pastas.includes("musica")));
-    alvo.innerHTML=`<div class="cabecalho"><div class="trilha"><span>Música ›</span> Clipes</div><div class="contagem">${clipes.length} itens</div></div><div id="clipes-lista"></div>`;
+    alvo.innerHTML=`<div class="cabecalho"><div class="trilha"><span>${T("trilhaMus","Música ›")}</span> ${T("clipes","Clipes")}</div><div class="contagem">${clipes.length} ${T("itens","itens")}</div></div><div id="clipes-lista"></div>`;
     alvo.querySelector(".contagem").appendChild(alternadorVista(()=>musicaVista("clipes")));
     renderProjetos($("#clipes-lista"),clipes);
   }
@@ -1358,7 +1519,8 @@ if(!mobile()) lerMensagem(0);
    NOTAS
    ========================================================================== */
 const nLista=$("#notas-lista"), nCorpo=$("#nota-corpo");
-CONFIG.notas.forEach((n,i)=>{
+const NOTAS=(IDIOMA==="en"&&CONFIG.notasEN)?CONFIG.notasEN:CONFIG.notas;
+NOTAS.forEach((n,i)=>{
   const b=document.createElement("button");
   b.className="nota-item"; b.dataset.i=i;
   b.innerHTML=`<div class="t">${n.titulo}</div><div class="p"><time>${n.data}</time>${n.corpo[0].replace(/<[^>]+>/g,"")}</div>`;
@@ -1366,7 +1528,7 @@ CONFIG.notas.forEach((n,i)=>{
   nLista.appendChild(b);
 });
 function mostrarNota(i){
-  const n=CONFIG.notas[i];
+  const n=NOTAS[i];
   nLista.querySelectorAll(".nota-item").forEach(b=>b.classList.toggle("ativo",+b.dataset.i===i));
   nCorpo.innerHTML=`<p class="data">${n.data}</p><h3>${n.titulo}</h3>${n.corpo.map((p,k)=>`<p class="${k===0?"intro":""}">${p}</p>`).join("")}`;
 }
@@ -1383,7 +1545,7 @@ function montaMidia(){
   CONFIG.areas.filter(a=>a.pessoal).forEach(a=>{
     const b=document.createElement("button");
     b.className="nav"; b.dataset.area=a.id;
-    b.innerHTML=`<i class="${a.icone}" aria-hidden="true"></i> ${a.nome}`;
+    b.innerHTML=`<i class="${a.icone}" aria-hidden="true"></i> ${L(a.nome)}`;
     b.addEventListener("click",()=>midiaMostrar(a.id));
     lat.appendChild(b);
   });
@@ -1395,7 +1557,7 @@ function midiaMostrar(area){
   areaMidia=a.id;
   const lat=document.getElementById("midia-lateral");
   lat.querySelectorAll(".nav").forEach(b=>b.classList.toggle("ativo",b.dataset.area===a.id));
-  document.getElementById("midia-trilha").innerHTML=`<span>Mídia ›</span> ${a.nome}`;
+  document.getElementById("midia-trilha").innerHTML=`<span>${T("trilhaMid","Mídia ›")}</span> ${L(a.nome)}`;
   const lista=CONFIG.projetos.filter(p=>(p.pastas||[]).includes(a.id));
   document.getElementById("midia-contagem").textContent=`${lista.length} ${lista.length===1?T("item","item"):T("itens","itens")}`;
   renderProjetos(document.getElementById("midia-lista"),lista);
@@ -1448,13 +1610,18 @@ function abrirProjeto(p){
   if(!pecas.length) vPecas.innerHTML=`<p class="legenda-vazia">Acervo em construção. As peças deste projeto entram em breve.</p>`;
   pecas.forEach(peca=>{
     const el=document.createElement("article"); el.className="peca";
-    if(peca.tipo==="imagem"){
+    if(peca.tipo==="trechos"){
+      el.className="peca trechos";
+      el.innerHTML=`${peca.titulo?`<p class="leg cab">${L(peca.titulo)}</p>`:""}<ol class="grade">${(peca.itens||[]).map((t,i)=>`<li><figure><div class="quadro"${peca.proporcao?` style="aspect-ratio:${peca.proporcao}"`:""}>${t.video?`<video src="${t.video}" poster="${t.url}" muted loop playsinline autoplay preload="metadata" aria-label="${t.titulo||''}"></video>`:`<img src="${t.url}" alt="${t.titulo||''}" loading="lazy">`}</div><figcaption><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${t.titulo||""}</span></figcaption></figure></li>`).join("")}</ol>`;
+    } else if(peca.tipo==="imagem"){
       el.innerHTML=`<div class="tela"><img src="${peca.url}" alt="${peca.titulo||''}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="instagram"){
       const capa=p.capa||(p.id?`capas/${p.id}.jpg`:"");
       el.innerHTML=`<div class="tela">${capa?`<img src="${capa}" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75">`:""}<a class="externa" href="${peca.url}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i>&nbsp; Assistir no Instagram</a></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
+    } else if(peca.tipo==="arquivo"){
+      el.innerHTML=`<div class="tela"${peca.proporcao?` style="aspect-ratio:${peca.proporcao}"`:""}><video src="${peca.src}" poster="${peca.poster||''}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="drive"){
-      el.innerHTML=`<div class="tela"><iframe src="https://drive.google.com/file/d/${peca.id}/preview" title="${p.nome}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
+      el.innerHTML=`<div class="tela"${peca.proporcao?` style="aspect-ratio:${peca.proporcao}"`:""}><iframe src="https://drive.google.com/file/d/${peca.id}/preview" title="${p.nome}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else if(peca.tipo==="spotify"){
       el.innerHTML=`<div class="tela spotify"><iframe src="https://open.spotify.com/embed/album/${peca.album}?theme=0" title="${p.nome} no Spotify" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>${peca.titulo?`<p class="leg">${peca.titulo}</p>`:""}`;
     } else {
